@@ -1,0 +1,52 @@
+{
+ "values": {
+  "opp.feature_reason": [
+   "For the council budgets you modeled",
+   "For the parts inventory you kept",
+   "For the ticket revenue you projected"
+  ],
+  "car.lane_meta": [
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>Costa Mesa, CA",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>Foster City, CA",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>San Francisco, CA",
+   "<small>Hours</small>Full-time"
+  ],
+  "cls.verso_circle": [
+   "assets/guide/nu-class-1.jpg",
+   "assets/guide/nu-class-2.jpg",
+   "assets/guide/nu-class-3.jpg"
+  ],
+  "cls.recto_circle": [
+   "assets/guide/nu-class-4.jpg",
+   "assets/guide/nu-class-5.jpg",
+   "assets/guide/nu-class-6.jpg"
+  ],
+  "rd.map": [
+   "<img class=\"rd-g\" style=\"left:245pt;width:979pt;height:634pt\" src=\"assets/guide/road.jpg\" alt=\"\"> <img class=\"rd-seal\" src=\"{{asset:logo.seal}}\" alt=\"{{college.name}} seal\" style=\"left:268pt;top:476pt\"> <div class=\"rd-lab big\" style=\"left:336pt;top:446pt\"><span class=\"n\">{{college.name}}</span><span class=\"t\">Aug. 21, 2027</span><span class=\"d\">Move-in day</span></div>",
+   "<img class=\"rd-g\" style=\"left:-367pt;width:979pt;height:634pt\" src=\"assets/guide/road.jpg\" alt=\"\">"
+  ]
+ },
+ "reader": {
+  "john-doe": {
+   "pth.now_note": [
+    "your quantitative forecasting prepares you for corporate finance <em>roles</em>"
+   ],
+   "pth.year_note": [
+    "apply cost estimation to <em>live</em> portfolios"
+   ],
+   "wcy.fact_text": [
+    "<span class=\"bk-ul\">Modeled expenses<svg class=\"wv\" viewBox=\"0 0 100 6\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"st\" vector-effect=\"non-scaling-stroke\" d=\"M1 3.4C9 1.2 15 4.8 24 3.1S38 1.6 47 3.6S63 4.9 72 2.6S90 1.9 99 3.4\"/></svg></span> for student council events",
+    "A local bicycle repair shop",
+    "Spare parts inventory and receipts"
+   ]
+  }
+ }
+}

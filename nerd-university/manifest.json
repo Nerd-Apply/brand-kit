@@ -1,0 +1,434 @@
+{
+ "assets": [
+  {
+   "file": "assets/fonts/albert-sans-200-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-200-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-300-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-300-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-400-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-400-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-500-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-500-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-600-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-600-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-700-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-700-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-900-italic.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/albert-sans-900-normal.woff2",
+   "role": null,
+   "source": "Albert Sans, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/ibm-plex-mono-300-italic.woff2",
+   "role": null,
+   "source": "IBM Plex Mono, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/ibm-plex-mono-300-normal.woff2",
+   "role": null,
+   "source": "IBM Plex Mono, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/ibm-plex-mono-600-italic.woff2",
+   "role": null,
+   "source": "IBM Plex Mono, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/ibm-plex-mono-600-normal.woff2",
+   "role": null,
+   "source": "IBM Plex Mono, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/libre-baskerville-400-italic.woff2",
+   "role": null,
+   "source": "Libre Baskerville, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/libre-baskerville-400-normal.woff2",
+   "role": null,
+   "source": "Libre Baskerville, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/libre-baskerville-700-italic.woff2",
+   "role": null,
+   "source": "Libre Baskerville, fontsource (OFL)"
+  },
+  {
+   "file": "assets/fonts/libre-baskerville-700-normal.woff2",
+   "role": null,
+   "source": "Libre Baskerville, fontsource (OFL)"
+  },
+  {
+   "file": "assets/guide/breakwater.jpg",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/campus-map.jpg",
+   "role": "drawing.campus",
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/chess.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/coop.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/dining.jpg",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/econ.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/employer-nerdframe.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdgene.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdindex.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdlight.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdpay.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdride.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdstay.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/employer-nerdtally.png",
+   "role": null,
+   "source": "made for Nerd University, 3 Dec 2026"
+  },
+  {
+   "file": "assets/guide/entre.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/finsoc.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/iof.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/mascot.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/nu-back-dusk.jpg",
+   "role": "photo.graduation",
+   "source": "guides packages/survey/themes/assets/v1/nu-back-dusk.jpg: campus: the rotunda library above the bay at dusk (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's back.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-career-fair.jpg",
+   "role": "photo.talk",
+   "source": "guides packages/survey/themes/assets/v1/nu-career-fair.jpg: careers: students talking with recruiters at a career fair (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's opener-career.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-1.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-1.jpg: classmate portrait (made-up person 1) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-1.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-2.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-2.jpg: classmate portrait (made-up person 2) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-2.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-3.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-3.jpg: classmate portrait (made-up person 3) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-3.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-4.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-4.jpg: classmate portrait (made-up person 4) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-4.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-5.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-5.jpg: classmate portrait (made-up person 5) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-5.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-class-6.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-class-6.jpg: classmate portrait (made-up person 6) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's class-6.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-classmates-steps.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-classmates-steps.jpg: classmates: first-year students on the library steps (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's rotunda.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-club-meeting.jpg",
+   "role": "photo.project",
+   "source": "guides packages/survey/themes/assets/v1/nu-club-meeting.jpg: campus life: a student club meeting around a table (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's opener-clubs.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-cover-hall.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-cover-hall.jpg: campus: brick hall with portico and cupola across the lawn, morning (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's cover.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-financial-district.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-financial-district.jpg: careers: a downtown financial district (fictional Nerd University); generated with gemini-3-pro-image (Vertex), 4 Dec 2026; stands in for the sample guide's opener-road.jpg"
+  },
+  {
+   "file": "assets/guide/nu-fund-desk.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-fund-desk.jpg: opportunity: students reviewing a portfolio on screens (fictional Nerd University); generated with gemini-3-pro-image (Vertex), 4 Dec 2026; stands in for the sample guide's fin4100.jpg"
+  },
+  {
+   "file": "assets/guide/nu-hst-2011-lantern.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-hst-2011-lantern.jpg: history 2011: Lantern Hall on opening day (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's history-2011.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-hst-2015-bw.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-hst-2015-bw.jpg: history 2015: the first graduating class on the rotunda lawn (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's history-2015.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-hst-2016-bw.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-hst-2016-bw.jpg: history 2016: Tradewind Hall opens (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's history-2016.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-hst-2024-bw.jpg",
+   "role": "photo.lab",
+   "source": "guides packages/survey/themes/assets/v1/nu-hst-2024-bw.jpg: history 2024: Saltmarsh Science Center opens with its rooftop greenhouse (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's history-2024.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-launch-week.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-launch-week.jpg: tradition: Launch Week, new students on the lawn (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's history-2027.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-lawn-community.jpg",
+   "role": "photo.crowd",
+   "source": "guides packages/survey/themes/assets/v1/nu-lawn-community.jpg: campus life: students sitting on the lawn together (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's opener-community.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-lecture-hall.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-lecture-hall.jpg: first year: a lecture hall during class (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's fin.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-ledger-classroom.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-ledger-classroom.jpg: first class: a business classroom in Ledger Hall (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's ledger.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-ledger-hall.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-ledger-hall.jpg: campus: Ledger Hall, a brick academic hall (fictional Nerd University); generated with gemini-3-pro-image (Vertex), 4 Dec 2026; stands in for the sample guide's capstone.jpg"
+  },
+  {
+   "file": "assets/guide/nu-library-study.jpg",
+   "role": "photo.seminar",
+   "source": "guides packages/survey/themes/assets/v1/nu-library-study.jpg: library: students studying at long tables under the dome (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's professors-reading-room.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-movein-boxes.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-movein-boxes.jpg: move-in: new students walking in with boxes and bags (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's movein.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-oak-walk.jpg",
+   "role": "photo.fieldwork",
+   "source": "guides packages/survey/themes/assets/v1/nu-oak-walk.jpg: campus: a brick path under old oaks (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's opener-campus.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-office-window.jpg",
+   "role": "photo.class",
+   "source": "guides packages/survey/themes/assets/v1/nu-office-window.jpg: careers: an analyst at a window over a downtown (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's career-header.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-prof-andrew-hsieh.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-prof-andrew-hsieh.jpg: professor portrait (made-up person, andrew hsieh) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's prof-andrew-hsieh.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-prof-colin-brandt.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-prof-colin-brandt.jpg: professor portrait (made-up person, colin brandt) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's prof-colin-brandt.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-prof-gregory-albrecht.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-prof-gregory-albrecht.jpg: professor portrait (made-up person, gregory albrecht) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's prof-gregory-albrecht.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-prof-keiko-donnelly.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-prof-keiko-donnelly.jpg: professor portrait (made-up person, keiko donnelly) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's prof-keiko-donnelly.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-prof-rebecca-thorsen.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-prof-rebecca-thorsen.jpg: professor portrait (made-up person, rebecca thorsen) (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's prof-rebecca-thorsen.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-professor-lecture.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-professor-lecture.jpg: academics: a professor teaching (fictional Nerd University); generated with gemini-3-pro-image (Vertex), 4 Dec 2026; stands in for the sample guide's fin3200.jpg"
+  },
+  {
+   "file": "assets/guide/nu-research-whiteboard.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-research-whiteboard.jpg: opportunity: a student and a professor at a whiteboard (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's fellows.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-saltmarsh.jpg",
+   "role": "photo.campus_3",
+   "source": "guides packages/survey/themes/assets/v1/nu-saltmarsh.jpg: campus: Saltmarsh Science Center with its rooftop greenhouse (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's saltmarsh.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-seminar.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-seminar.jpg: academics: a small seminar around one table (fictional Nerd University); generated with gemini-3-pro-image (Vertex), 4 Dec 2026; stands in for the sample guide's fin2200.jpg"
+  },
+  {
+   "file": "assets/guide/nu-trading-room.jpg",
+   "role": "photo.campus_1",
+   "source": "guides packages/survey/themes/assets/v1/nu-trading-room.jpg: campus: the trading room in Tradewind Hall (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's trading.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-wharf-bay.jpg",
+   "role": null,
+   "source": "guides packages/survey/themes/assets/v1/nu-wharf-bay.jpg: campus: the waterfront path along the bay (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's road-destination.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/nu-wharf-center.jpg",
+   "role": "photo.campus_2",
+   "source": "guides packages/survey/themes/assets/v1/nu-wharf-center.jpg: campus: Wharf Student Center by the water (fictional Nerd University); generated with gemini-3-pro-image (Vertex) from the sample guide's wharf.jpg, 4 Dec 2026"
+  },
+  {
+   "file": "assets/guide/pcg.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/qr.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/quant.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/reclub.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/road.jpg",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/seal.png",
+   "role": "logo.seal",
+   "source": "Nerd University seal as the Opportunity Viewer serves it (apps/web/public/schools/nerd-university/mark.png)"
+  },
+  {
+   "file": "assets/guide/sif.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  },
+  {
+   "file": "assets/guide/ugr.png",
+   "role": null,
+   "source": "Nerd University sample guide (NerdApply_Sales_Demos/sample-guides)"
+  }
+ ]
+}

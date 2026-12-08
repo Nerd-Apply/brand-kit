@@ -1,0 +1,74 @@
+{
+  "name": "@nerd-apply/brand-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nerd Apply brand kit: one set of tokens, one button set, one book viewer. Point every surface here.",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "assets",
+    "bin",
+    "figma",
+    "nerd-university",
+    "tokens"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./brand.css": "./dist/brand.css",
+    "./base.css": "./dist/base.css",
+    "./book-viewer.css": "./dist/book-viewer.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./book-viewer": {
+      "types": "./dist/book-viewer/index.d.ts",
+      "import": "./dist/book-viewer/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./assets/*": "./assets/*",
+    "./nerd-university/*": "./nerd-university/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "brand-kit": "./bin/brand-kit.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs && node scripts/build-css.mjs && tsup",
+    "check": "tsc --noEmit && node scripts/check-dist.mjs && node scripts/check-nerd-university.mjs",
+    "typecheck": "tsc --noEmit",
+    "example": "pnpm build && node bin/brand-kit.mjs copy-assets examples/public && npx --yes serve@14.2.4 . -l 3600",
+    "shelf": "node scripts/shelf.mjs"
+  },
+  "dependencies": {
+    "@hyzyla/pdfium": "^2.1.13",
+    "page-flip": "2.0.7"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.1"
+}

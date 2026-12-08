@@ -1,0 +1,55 @@
+{
+ "about": "Every Nerd Apply mark in the kit, for the home page (examples/index.html). assets/README.md says where each came from. ground: the background each is drawn for.",
+ "groups": [
+  {
+   "id": "wordmark",
+   "name": "Wordmark",
+   "note": "The one-line wordmark is the default logo. NERD in ink, APPLY in the mark blue #004C9D.",
+   "files": [
+    { "file": "logo/one-line.svg", "name": "One line", "ground": "light", "use": "Default. Headers, documents, anywhere on white." },
+    { "file": "one-line-logo.png", "name": "One line, PNG", "ground": "light", "use": "Where SVG is not allowed (email, some PDFs)." },
+    { "file": "logo/one-line-white.svg", "name": "One line, white", "ground": "dark", "use": "On the brand blue, photographs and dark grounds." },
+    { "file": "logo/stacked.png", "name": "Stacked", "ground": "light", "use": "Square spaces: covers, slides, social." },
+    { "file": "logo/stacked-white.png", "name": "Stacked, white", "ground": "dark", "use": "Square spaces on a dark ground." }
+   ]
+  },
+  {
+   "id": "mark",
+   "name": "Mark",
+   "note": "The glasses alone, for small spaces where the wordmark will not read.",
+   "files": [
+    { "file": "logo/mark.png", "name": "Mark", "ground": "light", "use": "Brand blue on white." },
+    { "file": "logo/mark-white.svg", "name": "Mark, white (vector)", "ground": "dark", "use": "Scales to any size; fill recolours it." },
+    { "file": "logo/mark-512.png", "name": "App icon", "ground": "light", "use": "512 x 512 square." },
+    { "file": "logo/favicon-32.png", "name": "Favicon", "ground": "light", "use": "32 x 32, browser tabs." }
+   ]
+  },
+  {
+   "id": "products",
+   "name": "Products and sister brands",
+   "note": "",
+   "files": [
+    { "file": "products/cooper-ai.png", "name": "Cooper AI", "ground": "light", "use": "The Cooper assistant's figure." },
+    { "file": "products/nerd-database.svg", "name": "National Education Research Database", "ground": "light", "use": "NERD's own mark." }
+   ]
+  },
+  {
+   "id": "texture",
+   "name": "Backgrounds",
+   "note": "",
+   "files": [
+    { "file": "texture/wave.webp", "name": "Wave", "ground": "light", "use": "The homepage hero: blue and gold glass on white.", "wide": true }
+   ]
+  },
+  {
+   "id": "legacy",
+   "name": "Legacy",
+   "note": "The old logo with the cartoon nerd. Kept for the record; not for new work.",
+   "files": [
+    { "file": "legacy/character-stacked.png", "name": "Character, stacked", "ground": "light", "use": "Retired." },
+    { "file": "legacy/character-stacked-white.png", "name": "Character, stacked, white", "ground": "dark", "use": "Retired." },
+    { "file": "legacy/character.png", "name": "Character", "ground": "light", "use": "Retired." }
+   ]
+  }
+ ]
+}

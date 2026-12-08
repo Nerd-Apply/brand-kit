@@ -1,0 +1,36 @@
+# Branch flow (docs/REPO-RULES.md, DECISIONS TM15). main is reachable ONLY from dev: your branch
+# merges into dev, dev merges into main, and main is production. Both jobs are required checks on
+# main (.github/rulesets/require-ci-main.json), so a branch -> main PR can never merge.
+# Copied from The-Momentum-Labs/AdmissionsOS, run on Depot instead of GitHub Actions (TM9).
+name: branch-flow
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  only-dev-into-main:
+    runs-on: depot-ubuntu-24.04
+    steps:
+      - name: Require head branch = dev
+        run: |
+          if [ "${{ github.head_ref }}" != "dev" ]; then
+            echo "::error::PRs into main must come from dev, got '${{ github.head_ref }}'. Merge your branch into dev first; main ships only via dev -> main."
+            exit 1
+          fi
+          echo "dev -> main"
+
+  # Who may ship production. Anyone with write access may merge into dev; a release PR into main
+  # must be AUTHORED by a maintainer. Reviews are 0, so this check is the gate.
+  release-gate:
+    runs-on: depot-ubuntu-24.04
+    steps:
+      - name: Require PR author = maintainer
+        run: |
+          case "${{ github.event.pull_request.user.login }}" in
+            nicoberlingeri03 | ChennyToo) echo "maintainer-authored release PR" ;;
+            *)
+              echo "::error::Release PRs into main must be authored by a maintainer (nicoberlingeri03 or ChennyToo), got '${{ github.event.pull_request.user.login }}'. Ask Nico or Kevin to open the release PR."
+              exit 1
+              ;;
+          esac

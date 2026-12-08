@@ -1,0 +1,89 @@
+{
+ "about": "Nerd University's values for the Modern design (designs/modern): the slots it draws differently from Bold. Photos are the sample guide's own (assets/guide); the notes and lane lines are the same ones Bold prints (content.json designs.bold).",
+ "values": {
+  "pth.now_note": [
+   "your quantitative forecasting prepares you for corporate finance <em>roles</em>"
+  ],
+  "pth.year_note": [
+   "apply cost estimation to <em>live</em> portfolios"
+  ],
+  "opp.feature_reason": [
+   "For the council budgets you modeled",
+   "For the parts inventory you kept",
+   "For the ticket revenue you projected"
+  ],
+  "car.lane_meta": [
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>Costa Mesa, CA",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>Foster City, CA",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>New York, NY",
+   "<small>Hours</small>Full-time",
+   "<small>Where</small>San Francisco, CA",
+   "<small>Hours</small>Full-time"
+  ],
+  "cls.verso_circle": [
+   "assets/guide/nu-class-1.jpg",
+   "assets/guide/nu-class-2.jpg",
+   "assets/guide/nu-class-3.jpg",
+   "assets/guide/nu-class-4.jpg",
+   "assets/guide/nu-class-5.jpg",
+   "assets/guide/nu-class-6.jpg",
+   "assets/guide/nu-lawn-community.jpg",
+   "assets/guide/nu-club-meeting.jpg",
+   "assets/guide/nu-launch-week.jpg",
+   "assets/guide/nu-research-whiteboard.jpg"
+  ],
+  "cls.recto_circle": [
+   "assets/guide/nu-class-1.jpg",
+   "assets/guide/nu-class-2.jpg",
+   "assets/guide/nu-class-3.jpg",
+   "assets/guide/nu-class-4.jpg",
+   "assets/guide/nu-class-5.jpg",
+   "assets/guide/nu-class-6.jpg",
+   "assets/guide/nu-lawn-community.jpg",
+   "assets/guide/nu-club-meeting.jpg",
+   "assets/guide/nu-launch-week.jpg",
+   "assets/guide/nu-research-whiteboard.jpg"
+  ],
+  "cmp.note": [
+   "where you practice in the <em>trading room</em>",
+   "",
+   ""
+  ],
+  "opp.club_note": [
+   "uses <em>quantitative</em> forecasting models",
+   ""
+  ],
+  "car.lane_note": [
+   "like your council ticket revenue <em>models</em>",
+   ""
+  ],
+  "pro.figure_number": [
+   "<span style=\"font-size:.74em\">100%</span>",
+   "2011",
+   "14:1",
+   "212"
+  ],
+  "car.field": [
+   "<span style=\"font-size:.84em\">Corporate finance</span>"
+  ],
+  "cmp.map": [
+   "<img class=\"m-map\" src=\"assets/guide/campus-map.jpg\" alt=\"{{college.name}} campus map, from the sample guide\" style=\"left:-60pt;top:-40pt;width:1346pt;height:871pt\">",
+   "<img class=\"m-map\" src=\"assets/guide/campus-map.jpg\" alt=\"\" style=\"left:-672pt;top:-40pt;width:1346pt;height:871pt\">"
+  ],
+  "pro.course_title": [
+   "",
+   "BUS 1010 Introduction to Business",
+   "FIN 2100 Principles of Finance",
+   "FIN 3100 Investments"
+  ]
+ },
+ "reader": {
+  "john-doe": {}
+ }
+}

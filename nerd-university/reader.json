@@ -1,0 +1,119 @@
+{
+  "id": "student:synthetic:syn0000021",
+  "code": "SYN0000021",
+  "name": {
+    "given": "John",
+    "family": "Doe",
+    "checked": true
+  },
+  "stage": {
+    "kind": "admit",
+    "entryTerm": "FA27"
+  },
+  "program": {
+    "id": null,
+    "deciding": false
+  },
+  "hometown": {
+    "city": "Hickory",
+    "region": "NC",
+    "geo": [
+      35.7332,
+      -81.3412
+    ]
+  },
+  "mailing": {
+    "street": [
+      "100 Example Lane"
+    ],
+    "city": "Hickory",
+    "region": "NC",
+    "postalCode": "28601-0000",
+    "country": "US"
+  },
+  "application": {
+    "collects": {
+      "essay": true,
+      "activities": true,
+      "shortAnswers": true,
+      "testScores": true,
+      "gpa": true
+    }
+  },
+  "units": [
+    {
+      "id": "e1",
+      "kind": "interest",
+      "text": "Running the parts counter at my uncle's shop taught me that every late order is a chain of small decisions somebody could have made better.",
+      "from": "essay:1",
+      "topic": "running the parts counter"
+    },
+    {
+      "id": "e2",
+      "kind": "goal",
+      "text": "I want to run a plant or a distribution center someday, and know every step of how it works.",
+      "from": "essay:1",
+      "topic": "run a plant or a distribution center someday"
+    },
+    {
+      "id": "e3",
+      "kind": "preference",
+      "text": "I learn best when I can take something apart and see why it fails.",
+      "from": "essay:1"
+    },
+    {
+      "id": "a1",
+      "kind": "activity",
+      "text": "DECA treasurer: kept the chapter's books and ran the fall fundraiser.",
+      "from": "activity:1",
+      "topic": "DECA treasurer"
+    },
+    {
+      "id": "a2",
+      "kind": "activity",
+      "text": "Robotics team, drive train lead for two seasons.",
+      "from": "activity:2",
+      "topic": "Robotics team"
+    },
+    {
+      "id": "a3",
+      "kind": "activity",
+      "text": "Volunteer at the county food bank warehouse on Saturdays.",
+      "from": "activity:3",
+      "topic": "food bank warehouse"
+    },
+    {
+      "id": "r1",
+      "kind": "achievement",
+      "text": "Regional DECA finalist in business operations research.",
+      "from": "activity:1",
+      "topic": "Regional DECA finalist"
+    },
+    {
+      "id": "s1",
+      "kind": "interest",
+      "text": "In a new city I hope to find out how the people who move goods around it actually do their jobs.",
+      "from": "short-answer:1",
+      "topic": "how the people who move goods around it actually do their jobs"
+    }
+  ],
+  "scores": {
+    "sat": 1310,
+    "ap": [
+      {
+        "exam": "Calculus AB",
+        "score": 4
+      },
+      {
+        "exam": "Macroeconomics",
+        "score": 4
+      }
+    ]
+  },
+  "gpa": {
+    "value": 3.7,
+    "scale": 4,
+    "weighted": false
+  },
+  "_fixture": "default reader (John Doe): every field present; essay, short answer, three activities, an achievement, scores and GPA. Program is chosen per school."
+}

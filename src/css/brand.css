@@ -1,0 +1,1183 @@
+/**
+ * brand.css: the Nerd Apply brand classes, as measured on nerdapply.com and
+ * reconciled with the v2 app kit in NerdApply_Website_Frontend.
+ *
+ * dist/brand.css is this file with dist/tokens.css in front of it, so one
+ * stylesheet brings the tokens and the classes. It sets no global element
+ * styles; dist/base.css (opt-in) does html and body.
+ *
+ * FONTS THE PAGE MUST LOAD (this file only uses the families):
+ *   https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Libre+Baskerville:wght@400&display=swap
+ *
+ * Class prefix `na-`. Sentence case everywhere; the only uppercase is the 11px
+ * eyebrow. No em dashes in any copy.
+ *
+ * THE BUTTON SET (one set, every surface):
+ *   .na-pill                  brand blue. The ONE call to action on a screen.
+ *   .na-pill--dark            ink pill. A decisive action inside a section.
+ *   .na-pill--secondary       white with a hairline. Navigation and utility.
+ *   .na-pill--ghost           no fill, no border. Quiet header links. (--quiet is the same)
+ *   .na-pill--sm, --icon      sizes. 40px default, 34px small, round icon.
+ * React: <Button variant="brand|primary|secondary|ghost" size="md|sm|icon">.
+ * "primary" is the dark pill, as the website kit names it.
+ */
+
+/* ---- layout tokens ------------------------------------------------------- */
+
+:root {
+  --na-radius-menu: 14px;
+
+  /* layout */
+  --chrome-h: 64px;
+  --na-chrome-x: 32px;
+
+  /* the background grid */
+  --na-grid-cell: 48px;
+  --na-grid-major: 5; /* one heavier line every N cells */
+  --na-grid-ink: rgba(24, 29, 39, 0.065);
+  --na-grid-ink-major: rgba(24, 29, 39, 0.09);
+}
+
+/* ---- the background ------------------------------------------------------ */
+/*
+ * Graph paper lit from the sides. Three layers, back to front:
+ *
+ *   1. the grid: hairline squares in 6.5% ink, one heavier line every fifth
+ *      cell, masked so it is strongest under the booklet and dissolves before
+ *      it reaches the edges of the window;
+ *   2. the washes: the homepage's vertical streaks, pale gold on the left and
+ *      light blue on the right, blurred and faded to white at top and bottom
+ *      with the same white-transparent-white mask the site uses;
+ *   3. the veil: a soft white lift behind the middle of the stage so a white
+ *      booklet always sits on the quietest part of the picture.
+ *
+ * All of it is CSS gradients: no raster, so it is crisp at any device pixel
+ * ratio and renders the same in the static export as in a screenshot. The only
+ * motion is a drift of the washes slow enough that nobody will catch it moving,
+ * and it is switched off for anyone who asked for reduced motion.
+ */
+
+.na-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--na-white);
+  contain: strict;
+}
+
+.na-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--na-grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--na-grid-ink-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--na-grid-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--na-grid-ink) 1px, transparent 1px);
+  background-size:
+    calc(var(--na-grid-cell) * var(--na-grid-major)) calc(var(--na-grid-cell) * var(--na-grid-major)),
+    calc(var(--na-grid-cell) * var(--na-grid-major)) calc(var(--na-grid-cell) * var(--na-grid-major)),
+    var(--na-grid-cell) var(--na-grid-cell),
+    var(--na-grid-cell) var(--na-grid-cell);
+  /* Centre the lattice on the window so the middle of the stage is a cell
+     boundary and the two halves of a spread land on the same rhythm. */
+  background-position: center center;
+  /* Strongest in the middle, gone by the edges. Two masks multiplied: an
+     ellipse for the sides and a vertical band for the top and bottom. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 66% 62% at 50% 50%, #000 0%, #000 30%, rgba(0, 0, 0, 0.5) 60%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 66% 62% at 50% 50%, #000 0%, #000 30%, rgba(0, 0, 0, 0.5) 60%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.na-bg__washes {
+  position: absolute;
+  inset: -8% 0;
+  /* The site's own mask: white at the top and bottom, the streaks in between. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  animation: na-drift 140s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.na-bg__wash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  filter: blur(38px);
+  transform: translateZ(0);
+}
+
+/* Each streak is a vertical gradient of its own colour that fades out at both
+   ends, so the blur has soft material to work with and there is no banding. */
+.na-bg__wash--blue {
+  background: linear-gradient(
+    to bottom,
+    rgba(207, 224, 255, 0) 0%,
+    rgba(207, 224, 255, 0.85) 30%,
+    rgba(191, 213, 255, 0.95) 55%,
+    rgba(207, 224, 255, 0.8) 78%,
+    rgba(207, 224, 255, 0) 100%
+  );
+}
+
+.na-bg__wash--blue-soft {
+  background: linear-gradient(
+    to bottom,
+    rgba(219, 232, 255, 0) 0%,
+    rgba(219, 232, 255, 0.7) 35%,
+    rgba(219, 232, 255, 0.7) 65%,
+    rgba(219, 232, 255, 0) 100%
+  );
+}
+
+.na-bg__wash--gold {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 233, 194, 0) 0%,
+    rgba(255, 236, 202, 0.7) 32%,
+    rgba(255, 232, 192, 0.82) 58%,
+    rgba(255, 233, 194, 0.66) 80%,
+    rgba(255, 233, 194, 0) 100%
+  );
+}
+
+/* The composition. Gold gathers on the left, blue on the right, a thin blue
+   streak beside the gold and a thin gold beside the blue so neither side is a
+   single colour, and a pair of adjacent blue bands of different strength on the
+   right the way the site steps its own. Percent widths so it holds its shape at
+   any window size. */
+.na-bg__wash:nth-child(1) { left: 1%;  width: 4%;  opacity: 0.5;  } /* blue-soft */
+.na-bg__wash:nth-child(2) { left: 7%;  width: 9%;  opacity: 1;    } /* gold */
+.na-bg__wash:nth-child(3) { left: 17%; width: 3%;  opacity: 0.7;  } /* blue */
+.na-bg__wash:nth-child(4) { left: 73%; width: 4%;  opacity: 0.55; } /* blue-soft */
+.na-bg__wash:nth-child(5) { left: 78%; width: 8%;  opacity: 1;    } /* blue */
+.na-bg__wash:nth-child(6) { left: 88%; width: 5%;  opacity: 0.75; } /* blue */
+.na-bg__wash:nth-child(7) { left: 95%; width: 4%;  opacity: 0.7;  } /* gold */
+
+.na-bg__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 58% at 50% 52%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 88%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+@keyframes na-drift {
+  from { transform: translate3d(0, -0.6%, 0); }
+  to   { transform: translate3d(0, 0.6%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-bg__washes { animation: none; }
+}
+
+/* ---- the top bar --------------------------------------------------------- */
+/*
+ * The site's header: the one-line wordmark on the left at 174 x 20, quiet
+ * links on the right, one blue pill. Fixed over the stage, frosted rather than
+ * solid so the washes carry on behind it, with a hairline underneath.
+ */
+
+.na-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--chrome-h);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 var(--na-chrome-x);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(24, 29, 39, 0.06);
+  font-family: var(--na-font-sans);
+}
+
+.na-chrome__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 4px;
+  margin-left: -4px;
+  border-radius: 8px;
+  outline: none;
+  flex: 0 0 auto;
+}
+
+.na-chrome__logo img {
+  display: block;
+  width: 174px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.na-chrome__logo:focus-visible {
+  box-shadow: var(--na-focus);
+}
+
+.na-chrome__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--na-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* A vertical hairline between the mark and the title, the way the site
+   separates the wordmark from a product name. */
+.na-chrome__title::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 22px;
+  background: var(--na-line-2);
+  flex: 0 0 auto;
+}
+
+.na-chrome__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+  :root { --na-chrome-x: 16px; }
+  .na-chrome { gap: 12px; }
+  .na-chrome__title { display: none; }
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+/* Primary: the site's blue pill. */
+.na-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--na-blue);
+  border-radius: var(--na-radius-pill);
+  background: var(--na-blue);
+  color: var(--na-white);
+  font: 600 14px/1 var(--na-font-sans);
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.na-pill:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--na-blue-hover);
+  border-color: var(--na-blue-hover);
+}
+
+.na-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--na-focus);
+}
+
+.na-pill:disabled,
+.na-pill[aria-disabled='true'] {
+  background: var(--na-grey-100);
+  border-color: var(--na-grey-100);
+  color: var(--na-ink-disabled);
+  cursor: default;
+}
+
+/* Secondary: white with a hairline. */
+.na-pill--secondary {
+  background: var(--na-white);
+  border-color: var(--na-line-2);
+  color: var(--na-ink);
+}
+
+.na-pill--secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--na-grey-50);
+  border-color: var(--na-ink-disabled);
+}
+
+/* Quiet: the header's text links. */
+/* Dark: the ink pill. The website kit's "primary": a decisive action inside a
+   section (fetch, confirm, switch mode), while blue stays the screen's one CTA. */
+.na-pill--dark {
+  background: var(--na-ink);
+  border-color: var(--na-ink);
+  color: var(--na-white);
+}
+
+.na-pill--dark:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--na-ink-2);
+  border-color: var(--na-ink-2);
+}
+
+/* Ghost: no fill, no border. Same as --quiet, under the website kit's name. */
+.na-pill--ghost,
+.na-pill--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--na-ink-2);
+  font-weight: 500;
+  padding: 0 12px;
+}
+
+.na-pill--ghost:hover:not(:disabled):not([aria-disabled='true']),
+.na-pill--quiet:hover:not(:disabled):not([aria-disabled='true']) {
+  background: rgba(24, 29, 39, 0.05);
+  border-color: transparent;
+  color: var(--na-ink);
+}
+
+.na-pill--sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* A round icon button, for the page arrows. */
+.na-pill--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.na-pill--icon.na-pill--sm {
+  width: 34px;
+}
+
+/* Text link in brand blue, with room for a chevron. */
+.na-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--na-blue);
+  font: 500 14px/1.4 var(--na-font-sans);
+  text-decoration: none;
+}
+
+.na-link:hover {
+  color: var(--na-blue-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- cards --------------------------------------------------------------- */
+
+.na-card {
+  display: block;
+  background: var(--na-white);
+  border: 1px solid var(--na-line);
+  border-radius: var(--na-radius-card);
+  box-shadow: var(--na-shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+a.na-card:hover,
+button.na-card:hover {
+  border-color: var(--na-line-2);
+  box-shadow: 0 1px 2px rgba(24, 29, 39, 0.05), 0 18px 40px -18px rgba(24, 29, 39, 0.2);
+  transform: translateY(-1px);
+}
+
+a.na-card:focus-visible,
+button.na-card:focus-visible {
+  outline: none;
+  box-shadow: var(--na-focus), var(--na-shadow-card);
+}
+
+/* The site's little grey tag, used above card titles. */
+.na-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--na-radius-pill);
+  background: var(--na-grey-100);
+  color: var(--na-ink-2);
+  font: 500 12px/1 var(--na-font-sans);
+  white-space: nowrap;
+}
+
+/* ---- type ---------------------------------------------------------------- */
+
+/* 11px uppercase eyebrow, the only capitals in the interface. */
+.na-eyebrow {
+  font: 600 11px/1.2 var(--na-font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--na-ink-4);
+}
+
+/* Libre Baskerville display heading; wrap ONE word in .na-accent. */
+.na-display {
+  font: 400 40px/1.2 var(--na-font-serif);
+  letter-spacing: -0.005em;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+.na-display .na-accent {
+  color: var(--na-blue);
+  font-style: normal;
+}
+
+.na-display--sm {
+  font-size: 28px;
+}
+
+/* The site's centred heading with a hairline running out from each side. */
+.na-ruled {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.na-ruled::before,
+.na-ruled::after {
+  content: '';
+  height: 1px;
+}
+
+.na-ruled::before {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--na-line-2));
+}
+
+.na-ruled::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0), var(--na-line-2));
+}
+
+.na-lede {
+  font: 400 16px/1.6 var(--na-font-sans);
+  color: var(--na-ink-3);
+  margin: 0;
+}
+
+.na-muted {
+  color: var(--na-ink-4);
+}
+
+/* ---- the bottom bar (shared look for the viewer's page controls) --------- */
+/*
+ * viewer.css owns #bar's layout; these are the brand's values for it so the
+ * bottom of the viewer matches the top. Apply .na-bar to the bar element.
+ */
+
+.na-bar {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-top: 1px solid rgba(24, 29, 39, 0.06);
+  color: var(--na-ink);
+  font-family: var(--na-font-sans);
+}
+
+.na-folio {
+  font: 500 13px/1 var(--na-font-sans);
+  color: var(--na-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- from the v2 app kit (NerdApply_Website_Frontend app-v2/components/kit) */
+
+/* A flat card: the app's data surface. Shadows are for state, not decoration;
+   .na-card (above) is the marketing card, which floats. */
+.na-card--flat {
+  box-shadow: none;
+}
+
+.na-card--section {
+  border-radius: var(--na-radius-2xl);
+}
+
+/* Status pill. Status colours are for outcomes only (accepted, pending, denied). */
+.na-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--na-space-xxs) var(--na-space-sm);
+  border-radius: var(--na-radius-pill);
+  font: 600 var(--na-text-xs) / 18px var(--na-font-sans);
+  letter-spacing: -0.02em;
+  background: var(--na-gray-100);
+  color: var(--na-gray-500);
+  white-space: nowrap;
+}
+
+.na-badge--success { background: var(--na-success-50); color: var(--na-success-700); }
+.na-badge--warning { background: var(--na-warning-50); color: var(--na-warning-600); }
+.na-badge--error { background: var(--na-error-50); color: var(--na-error-700); }
+.na-badge--brand { background: var(--na-brand-50); color: var(--na-brand-600); }
+
+/* KPI tile: muted label over a large figure in figure blue (sans, never serif). */
+.na-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--na-space-md);
+  padding: var(--na-space-xl) var(--na-space-2xl);
+}
+
+.na-metric__label {
+  display: flex;
+  align-items: center;
+  gap: var(--na-space-sm);
+  font: 400 var(--na-text-sm) / 20px var(--na-font-sans);
+  color: var(--na-gray-500);
+}
+
+.na-metric__value {
+  margin: 0;
+  font: 600 var(--na-text-3xl) / 38px var(--na-font-sans);
+  color: var(--na-brand-550);
+}
+
+.na-metric__hint {
+  font: 400 var(--na-text-xs) / 18px var(--na-font-sans);
+  color: var(--na-gray-400);
+}
+
+/* Titled container for a table or list. */
+.na-section-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.na-section-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--na-space-xl) var(--na-space-2xl);
+}
+
+.na-section-card__title {
+  margin: 0;
+  font: 600 var(--na-text-md) / 24px var(--na-font-sans);
+  color: var(--na-gray-500);
+}
+
+.na-section-card__body {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* ======================================================================================================================
+   Collected 7 Dec 2026 from the copies other repos kept of this file (NerdApply_Opportunity_Viewer apps/web/app/brand.css,
+   the same in HighSchoolReports guide/src/app/brand.css): the people picker, every copy has it, and the marketing
+   layer (nerdapply.com sections, type and controls). Brought here as they were, so a copy can switch to the kit.
+   ====================================================================================================================== */
+
+/* ---- the people picker --------------------------------------------------- */
+/*
+ * A button that looks like the site's secondary control and opens a listbox
+ * drawn as a card. The current person's name and note show on the button; the
+ * menu repeats them with a check on the active row. Fully keyboard operable:
+ * arrows move, Enter or Space pick, Escape closes, letters jump.
+ */
+
+.na-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--na-font-sans);
+}
+
+.na-picker__label {
+  font: 600 11px/1.2 var(--na-font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--na-ink-4);
+  white-space: nowrap;
+}
+
+.na-picker__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px 0 16px;
+  min-width: 220px;
+  max-width: min(480px, 40vw);
+  border: 1px solid var(--na-line-2);
+  border-radius: var(--na-radius-pill);
+  background: var(--na-white);
+  color: var(--na-ink);
+  font: 500 14px/1.2 var(--na-font-sans);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.na-picker__button:hover {
+  background: var(--na-grey-50);
+  border-color: var(--na-ink-disabled);
+}
+
+.na-picker__button:focus-visible,
+.na-picker__button[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--na-blue);
+  box-shadow: var(--na-focus);
+}
+
+.na-picker__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.na-picker__name {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.15;
+  color: var(--na-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.na-picker__note {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.2;
+  margin-top: 2px;
+  color: var(--na-ink-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.na-picker__chevron {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--na-ink-4);
+  transition: transform 160ms ease;
+}
+
+.na-picker__button[aria-expanded="true"] .na-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.na-picker__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(480px, calc(100vw - 32px));
+  max-height: min(60vh, 440px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--na-white);
+  border: 1px solid var(--na-line);
+  border-radius: var(--na-radius-menu);
+  box-shadow: var(--na-shadow-menu);
+  outline: none;
+  animation: na-menu-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: top right;
+}
+
+@keyframes na-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-picker__menu {
+    animation: none;
+  }
+}
+
+.na-picker__option {
+  display: grid;
+  grid-template-columns: 1fr 16px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 9px 10px 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: var(--na-ink);
+}
+
+.na-picker__option .na-picker__name {
+  font-weight: 500;
+}
+
+/* In the menu the note is the point, so it wraps rather than clipping. The
+   button keeps a single line (its ellipsis is a last resort at narrow widths). */
+.na-picker__option .na-picker__note {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.na-picker__option[data-cursor="true"] {
+  background: var(--na-grey-100);
+}
+
+.na-picker__option[aria-selected="true"] {
+  background: var(--na-blue-tint);
+}
+
+.na-picker__option[aria-selected="true"] .na-picker__name {
+  color: var(--na-blue);
+  font-weight: 600;
+}
+
+.na-picker__option[aria-selected="true"][data-cursor="true"] {
+  background: #e3ecfd;
+}
+
+.na-picker__check {
+  width: 16px;
+  height: 16px;
+  color: var(--na-blue);
+  visibility: hidden;
+}
+
+.na-picker__option[aria-selected="true"] .na-picker__check {
+  visibility: visible;
+}
+
+@media (max-width: 720px) {
+  .na-picker__label {
+    display: none;
+  }
+  .na-picker__button {
+    min-width: 0;
+    max-width: 60vw;
+  }
+}
+
+
+/* ---- marketing ----------------------------------------------------------- */
+/*
+ * Everything above this line was measured from the signed-in product and from
+ * the presenter's own chrome. A MARKETING page is a different surface with a
+ * different rhythm, and the rhythm is where the first attempt at the funnel
+ * prototypes went wrong. These are the marketing layer's own values, read on
+ * 29 September 2026 out of the real frontend at
+ * C:/Users/kevin/NerdApplyUi-12642251:
+ *
+ *   components/LandingPageV2/tokens.js          the numbers
+ *   components/LandingPageV2/MASTER-DESIGN.md   the rules for using them
+ *   components/LandingPageV2/shared/            what the numbers build
+ *
+ * Prefix: `na-mk-`. Nothing above this line is touched, so a page may mix a
+ * marketing section with a chrome pill freely.
+ *
+ * TWO THINGS TO KNOW BEFORE USING ANY OF IT.
+ *
+ * 1. NEGATIVE TRACKING IS THE SIGNATURE. Every marketing type size except body
+ *    carries a negative letter-spacing, always 2% of the size (30px takes
+ *    -0.6px, 24px takes -0.48px, 16px takes -0.32px). Type set at default
+ *    tracking is the loudest single tell that a page is not the real product.
+ *    That is why the scale below ships as classes rather than as bare tokens:
+ *    take the class and the tracking comes with it.
+ *
+ * 2. THE MARKETING BREAKPOINT IS 768px, not the 720px the chrome uses. Both
+ *    live in this file now and neither moves. `useIsMobile` in the real
+ *    frontend is `width < 768`.
+ *
+ * FONTS. A marketing route must load the link named in this file's header;
+ * layout.tsx deliberately does not, because the reader's routes are bare white.
+ * The precedent is src/app/proto/end-card/page.tsx, which carries the link and
+ * the two preconnects. Albert Sans 400/500/600 covers the whole marketing
+ * scale. Libre Baskerville loads at 400 only, which is correct rather than a
+ * shortfall: the real site's serif section title asks for weight 500 and
+ * resolves to its 400 face, so 400 is the weight that actually prints.
+ */
+
+:root {
+  /* The vertical rhythm. spacing.sectionPaddingDesktop, contentPaddingDesktop,
+     contentMaxWidth, cardGap. */
+  --na-mk-section-y: 64px;
+  --na-mk-gutter: 24px;
+  --na-mk-max: clamp(1160px, 81vw, 1400px);
+  --na-mk-gap: 32px;
+
+  /* The gap from a section's header block down to its body. 32px desktop is
+     ResearchSection's `margin: 20px auto 32px` under the title; 24px mobile is
+     what SectionHeader sets on itself. */
+  --na-mk-head-gap: 32px;
+
+  /* SectionHeader's gap between the title and the hairline running out of each
+     side of it. */
+  --na-mk-rule-gap: 48px;
+
+  /* Two measures the marketing layer holds narrower than the content width: a
+     centred subtitle (ResearchSection) and the hero's own column. */
+  --na-mk-measure: 757px;
+  --na-mk-hero-max: 966px;
+
+  /* Colours the marketing layer has and the chrome does not.
+
+     --na-mk-bg-subtle  colors.bgSubtle. NOT --na-grey-100: the chrome's subtle
+                        grey is #f6f6f6 and marketing's is #f5f5f5. Both are
+                        real, both in use, one pixel apart. Inside a marketing
+                        section, use this one.
+     --na-mk-ink-dark   colors.dark. The header's nav text, the mobile drawer's
+                        rows, the sticky footer's line. Body copy inside a
+                        section stays on --na-ink.
+     --na-mk-blue-hover The marketing CTA's hover. NOT --na-blue-hover: the app
+                        hovers a blue pill to #1a56db and every marketing pill
+                        hovers to #1d4ed8. */
+  --na-mk-bg-subtle: #f5f5f5;
+  --na-mk-ink-dark: #101827;
+  --na-mk-blue-hover: #1d4ed8;
+
+  /* The lift under the ONE hero card. Grid cards are flat; see .na-card--flat. */
+  --na-mk-shadow-hero:
+    0 24px 48px -12px rgba(10, 13, 18, 0.18), 0 12px 16px -4px rgba(10, 13, 18, 0.08),
+    0 4px 6px -2px rgba(10, 13, 18, 0.05), 0 0 0 1px rgba(10, 13, 18, 0.03);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --na-mk-section-y: 40px;
+    --na-mk-gutter: 20px;
+    --na-mk-gap: 20px;
+    --na-mk-head-gap: 24px;
+    --na-mk-rule-gap: 20px;
+  }
+}
+
+/* ---- marketing layout ---------------------------------------------------- */
+/*
+ * SectionWrapper, in two classes. Every band on a marketing page is a
+ * `.na-mk-section` wrapping one `.na-mk-inner`, and nothing else on the page
+ * sets a horizontal margin or a max width. A section that needs its own ground
+ * paints .na-mk-section and keeps the inner column.
+ */
+
+.na-mk-section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--na-mk-section-y) 0;
+  background: var(--na-white);
+  overflow-x: hidden;
+}
+
+.na-mk-inner {
+  max-width: var(--na-mk-max);
+  margin: 0 auto;
+  padding: 0 var(--na-mk-gutter);
+}
+
+/* fullBleed: the section's padding dropped, for a band that paints its own
+   picture. It still owes its content an .na-mk-inner. */
+.na-mk-section--bleed {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* A row of cards. Equal columns, one column under 768. */
+.na-mk-row {
+  display: flex;
+  gap: var(--na-mk-gap);
+  align-items: stretch;
+}
+
+.na-mk-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .na-mk-row {
+    flex-direction: column;
+  }
+}
+
+/* The gap from a header block to the body under it. Put it on the header. */
+.na-mk-head {
+  margin: 0 0 var(--na-mk-head-gap);
+}
+
+/* A centred line under a centred title, held to a readable measure. */
+.na-mk-measure {
+  max-width: var(--na-mk-measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- marketing type ------------------------------------------------------ */
+/*
+ * typography, from tokens.js. Take the class; do not retype the numbers, and
+ * never set one of these sizes without its tracking.
+ */
+
+/* sectionTitle. 30/38 500 -0.6px, 24/32 -0.48px on mobile. */
+.na-mk-title {
+  font: 500 30px/38px var(--na-font-sans);
+  letter-spacing: -0.6px;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+/* The same title in Libre Baskerville, which is how the real homepage sets
+   "Our Impact" and "Powering Qualitative Research". Weight stays 400. */
+.na-mk-title--serif {
+  font-family: var(--na-font-serif);
+  font-weight: 400;
+}
+
+/* sectionSubtitle. The line under a title. */
+.na-mk-sub {
+  font: 400 16px/1.5 var(--na-font-sans);
+  letter-spacing: -0.32px;
+  color: var(--na-ink-2);
+  margin: 0;
+}
+
+/* cardTitle. */
+.na-mk-card-title {
+  font: 600 24px/1.3 var(--na-font-sans);
+  letter-spacing: -0.48px;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+/* The 20px step between body and cardTitle. Not in tokens.js, but ContentCard
+   and ResearchSection both cut it by hand, so it is real. */
+.na-mk-card-title--sm {
+  font: 600 20px/30px var(--na-font-sans);
+  letter-spacing: -0.4px;
+}
+
+/* statNumber and statLabel. */
+.na-mk-stat {
+  font: 600 36px/1.2 var(--na-font-sans);
+  letter-spacing: -0.72px;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+.na-mk-stat-label {
+  font: 400 16px/1.5 var(--na-font-sans);
+  letter-spacing: -0.32px;
+  color: var(--na-ink-2);
+  margin: 0;
+}
+
+/* body. The one size in the scale with NO negative tracking. */
+.na-mk-body {
+  font: 400 16px/1.5 var(--na-font-sans);
+  letter-spacing: 0;
+  color: var(--na-ink-2);
+  margin: 0;
+}
+
+/* smallLabel. A caption, a credential, the text beside a badge. */
+.na-mk-label {
+  font: 500 14px/1.5 var(--na-font-sans);
+  letter-spacing: -0.28px;
+  color: var(--na-ink-2);
+}
+
+/* The hero headline, and only a hero. Libre Baskerville 400, with one phrase in
+   --na-blue-deep the way "Research Database" is set on the homepage. */
+.na-mk-hero {
+  font: 400 38px/47px var(--na-font-serif);
+  letter-spacing: -0.76px;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+.na-mk-hero .na-accent {
+  color: var(--na-blue-deep);
+}
+
+/* The phone step. Tracking is 2% of the size on every line here, which is this
+   whole layer's one arithmetic rule: 24 -> -0.48, 28 -> -0.56.
+
+   THE HERO WAS MISSING ITS TRACKING STEP (fixed 29 September 2026). It stepped
+   font-size to 28px and said nothing about letter-spacing, so it kept the
+   -0.76px the 38px rule above sets and printed 28px type at 38px tracking on
+   every phone. Measured on the door at 390x844 before the fix: font-size 28px,
+   letter-spacing -0.76px. Its two siblings in this very block both step theirs,
+   which is what says this was an omission rather than a decision. One
+   declaration, and it is the same fault the layer's own header calls the
+   loudest tell that a page is not the real product, with the sign flipped. */
+@media (max-width: 768px) {
+  .na-mk-title {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.48px;
+  }
+  .na-mk-stat {
+    font-size: 28px;
+    letter-spacing: -0.56px;
+  }
+  .na-mk-hero {
+    font-size: 28px;
+    line-height: 36px;
+    letter-spacing: -0.56px;
+  }
+}
+
+/* The marketing width of .na-ruled: a wider gap, and the hairlines dropped on
+   mobile rather than squeezed. Use as `class="na-ruled na-ruled--mk"`. */
+.na-ruled--mk {
+  gap: var(--na-mk-rule-gap);
+}
+
+@media (max-width: 768px) {
+  .na-ruled--mk {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .na-ruled--mk::before,
+  .na-ruled--mk::after {
+    display: none;
+  }
+}
+
+/* ---- marketing controls -------------------------------------------------- */
+
+/*
+ * The marketing CTA. One step up from .na-pill: 16px rather than 14px, and it
+ * carries tracking. Every primary action on the real marketing layer is this
+ * button in --na-blue; the LandingHeader's Sign Up and the StickyFooter's Sign
+ * Up are both exactly this.
+ *
+ * THERE IS DELIBERATELY NO DARK PILL HERE. The app's primary action is a dark
+ * #181d27 pill, and the marketing layer has none: searched, and #181d27 appears
+ * as text only across every file in LandingPageV2 and HomePage-v2. On a
+ * marketing page the blue pill is the primary.
+ */
+.na-pill--cta {
+  height: auto;
+  padding: 10px 24px;
+  font-size: 16px;
+  line-height: 1.16;
+  letter-spacing: -0.16px;
+  border-color: transparent;
+}
+
+.na-pill--cta:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--na-mk-blue-hover);
+  border-color: transparent;
+}
+
+/* The same CTA on a coloured or photographic ground, where a blue pill would
+   disappear: transparent, a light hairline, a white label. BookSection. */
+.na-pill--inverse {
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--na-white);
+}
+
+.na-pill--inverse:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/*
+ * A static card in a marketing row is FLAT. .na-card ships the presenter's
+ * resting shadow, and a row of lifted cards is one of the things that reads as
+ * a template rather than as Nerd Apply. Shadow is for state: hover on a card
+ * that is a link, and the one hero card.
+ */
+.na-card--flat {
+  box-shadow: none;
+}
+
+a.na-card--flat:hover,
+button.na-card--flat:hover {
+  box-shadow:
+    0 1px 2px rgba(24, 29, 39, 0.05),
+    0 18px 40px -18px rgba(24, 29, 39, 0.2);
+}
+
+/* The hero's one lifted card. */
+.na-card--lift {
+  box-shadow: var(--na-mk-shadow-hero);
+}
+
+/* Inside-card padding, so a row of cards agrees with itself. QuickLinksSection. */
+.na-mk-pad {
+  padding: 24px;
+}
+
+/*
+ * ArrowCircleButton: the 27px ring in the bottom corner of a card that is a
+ * link. It is NOT a CTA and never carries the one conversion action; it means
+ * "this whole card goes somewhere". Give it an inline SVG that strokes
+ * currentColor and it inverts on hover on its own.
+ */
+.na-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid var(--na-blue);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--na-blue);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.na-card:hover .na-arrow,
+.na-arrow:hover {
+  background: var(--na-blue);
+  color: var(--na-white);
+}
+
+/* The company rule for every site (nerdapply-shared codebase/ci/motion.mjs): a reader who asks for less motion gets none
+   from CSS. The page turn follows the scroll in script, so it still tracks the finger. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

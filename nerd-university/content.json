@@ -1,0 +1,588 @@
+{
+ "about": "Nerd University's content for the design survey: every slot the designs draw, from the sample guide. A new school starts as a copy of this folder.",
+ "sources": {
+  "_": "Everything here is Nerd University, Nerd Apply's fictional sample college, taken from the Nerd University sample guide (NerdApply_Sales_Demos/sample-guides/John_Doe_-_Nerd_University_Opportunity_Guide_for_John_Doe__preview.pdf), pages named per slot below; the Sales Demos copy of the same facts is NerdApply_Sales_Demos/schools/nerdu-v3. Pictures: tools/cut-assets.py cuts them from the guide's pages.",
+  "pages": {
+   "cvr,bck": "1, 20",
+   "pth": "4, 13, 16 (move-in Saturday, August 21, 2027)",
+   "opp": "6, 7",
+   "pro": "2, 9",
+   "cls": "10, 11",
+   "cmp": "2, 12, 13, 18",
+   "car": "14, 15",
+   "rd": "16, 17",
+   "hst": "18",
+   "bck.closing": "19, the opening words of the closing verse, without its attribution"
+  },
+  "made up here (the guide has no such fact)": [
+   "hst 2020: Cooperative Education placed its first students in paid finance work (the guide gives four dated moments; the spread draws five)",
+   "pro.rank: the guide names only Gregory Albrecht as chair; the others read 'Finance department'",
+   "cmp.anchor_number and cmp.number 1 to 4: the guide's campus map has no numbers",
+   "car.lane_meta 'Hours': the guide prints 'Full-time' with no label",
+   "car.lane_pay: the low end of each range the guide prints (the page draws one figure)",
+   "opp.feature_reason and wcy.reading: short lines from John Doe's application as the guide gives it (p3), and the guide's own 'model it, then run it'"
+  ],
+  "leaders": "cmp.leaders is empty on purpose: the campus map is the guide's own two pages, which already draw their arrows and circles",
+  "plus": "pth.plus_one, plus_note and plus_mark are empty: the guide names no optional or accelerated program, so the block hides",
+  "jobs": "car.lane_* and pth.employer_logo are the guide's job listings and employer marks, as printed on pages 14 and 15",
+  "road": "rd.map: the guide's page 17 (the route from Boise, its dates in red pen) as the recto, a white verso; the destination card and seal sit top left, clear of the guide's own 'you are here'"
+ },
+ "values": {
+  "cvr.front": [
+   "assets/guide/nu-cover-hall.jpg"
+  ],
+  "cvr.mark": [
+   "{{asset:logo.seal}}"
+  ],
+  "bck.mark": [
+   "{{asset:logo.seal}}"
+  ],
+  "cvr.qr": [
+   "assets/guide/qr.png"
+  ],
+  "bck.qr": [
+   "assets/guide/qr.png"
+  ],
+  "cvr.code": [
+   "<b>Your guide online</b>ID 5FK7Z-TF02N"
+  ],
+  "bck.code": [
+   "Unique ID 5FK7Z-TF02N"
+  ],
+  "cvr.title_line": [
+   "Opportunity Guide"
+  ],
+  "cvr.meta": [
+   "{{college.name}}"
+  ],
+  "bck.photo": [
+   "assets/guide/nu-back-dusk.jpg"
+  ],
+  "bck.url": [
+   "opportunityguide.org"
+  ],
+  "bck.closing": [
+   "No one is<br>born ready."
+  ],
+  "car.folio_name": [
+   "{{college.name}}"
+  ],
+  "cls.folio_name": [
+   "{{college.name}}"
+  ],
+  "cmp.folio_name": [
+   "{{college.name}}"
+  ],
+  "opp.folio_name": [
+   "{{college.name}}"
+  ],
+  "pro.folio_name": [
+   "{{college.name}}"
+  ],
+  "pth.folio_name": [
+   "{{college.name}}"
+  ],
+  "rd.folio_name": [
+   "{{college.name}}"
+  ],
+  "wcy.folio_name": [
+   "{{college.name}}"
+  ],
+  "hst.folio_name": [
+   "{{college.name}}"
+  ],
+  "wcy.admitted": [
+   "Finance, B.S."
+  ],
+  "wcy.photo": [
+   "assets/guide/nu-movein-boxes.jpg"
+  ],
+  "wcy.strip_photo": [
+   "assets/guide/nu-club-meeting.jpg",
+   "assets/guide/nu-lawn-community.jpg",
+   "assets/guide/nu-oak-walk.jpg",
+   "assets/guide/nu-career-fair.jpg"
+  ],
+  "wcy.specimen_from": [
+   "Finance major"
+  ],
+  "wcy.specimen_to": [
+   "Financial analyst"
+  ],
+  "pth.here_head": [
+   "Your <em>Experience</em>"
+  ],
+  "pth.program": [
+   "Finance"
+  ],
+  "pth.plus_one": [
+   ""
+  ],
+  "pth.plus_note": [
+   ""
+  ],
+  "pth.plus_mark": [
+   ""
+  ],
+  "pth.stop_label": [
+   "August 21, 2027",
+   "Year 1 &#183; your first class",
+   "Year 1",
+   "Your table"
+  ],
+  "pth.stop_title": [
+   "Move-in day and orientation",
+   "BUS 1010 Introduction to Business",
+   "FIN 1100 Personal Finance",
+   "Rotunda Library"
+  ],
+  "pth.stop_line": [
+   "Your first days on campus",
+   "In Ledger Hall, where you take your finance classes",
+   "Taught by Colin Brandt",
+   "Where you study between classes"
+  ],
+  "pth.stop_photo": [
+   "assets/guide/nu-movein-boxes.jpg",
+   "assets/guide/nu-ledger-classroom.jpg",
+   "assets/guide/nu-lecture-hall.jpg",
+   "assets/guide/nu-classmates-steps.jpg"
+  ],
+  "pth.year_title": [
+   "Student Investment Fund",
+   "Cooperative Education",
+   "Senior Research Capstone"
+  ],
+  "pth.year_line": [
+   "Analysts manage a live stock and bond portfolio",
+   "Full-time paid work in your major for a semester",
+   "All finance majors complete a <span class=\"u4\">senior research capstone</span>"
+  ],
+  "pth.tradition_name": [
+   "Launch Week",
+   "Spring Research Day",
+   "Commencement on the Rotunda Library lawn"
+  ],
+  "pth.tradition_photo": [
+   "assets/guide/nu-launch-week.jpg",
+   "assets/guide/nu-saltmarsh.jpg",
+   "assets/guide/nu-hst-2015-bw.jpg"
+  ],
+  "pth.career_field": [
+   "Corporate finance"
+  ],
+  "pth.career_title": [
+   "Financial analyst",
+   "Credit risk associate",
+   "Investment associate"
+  ],
+  "pth.employer_logo": [
+   "assets/guide/employer-nerdstay.png",
+   "assets/guide/employer-nerdgene.png",
+   "assets/guide/employer-nerdpay.png",
+   "assets/guide/employer-nerdframe.png"
+  ],
+  "pth.alum_from": [
+   "Finance major"
+  ],
+  "pth.alum_text": [
+   "Analyzed interest rate risk and cash flow forecasts for a municipal utility project. Joined a regional bank as a <b>credit risk associate</b>."
+  ],
+  "pth.alum_to": [
+   "Credit risk associate"
+  ],
+  "opp.feature_title": [
+   "Investment Office Fellows",
+   "Undergraduate Research",
+   "Cooperative Education"
+  ],
+  "opp.feature_mark": [
+   "assets/guide/iof.png",
+   "assets/guide/ugr.png",
+   "assets/guide/coop.png"
+  ],
+  "opp.feature_body": [
+   "A program where students study portfolio holdings for our Investment Office. Fellows present research to the investment committee each term.",
+   "Paid research positions on faculty projects across all academic departments. Student findings are presented at our spring research day.",
+   "Full-time paid work in a student&#8217;s major that replaces a semester of classes. The placement still counts toward graduation."
+  ],
+  "opp.feature_note": [
+   "you present research directly to investment trustees",
+   "paid research on local business supply chains",
+   "a paid term doing financial analysis for real firms"
+  ],
+  "opp.feature_photo": [
+   "assets/guide/nu-club-meeting.jpg",
+   "assets/guide/nu-saltmarsh.jpg",
+   "assets/guide/nu-career-fair.jpg"
+  ],
+  "opp.group_title": [
+   "More in Finance",
+   "More across {{college.short}}"
+  ],
+  "opp.club_title": [
+   "Quant Trading Club",
+   "Student Investment Fund",
+   "Finance Society",
+   "Real Estate Club",
+   "Economics Society",
+   "Chess Club",
+   "Peninsula Consulting Group",
+   "Entrepreneurs Club"
+  ],
+  "opp.club_mark": [
+   "assets/guide/quant.png",
+   "assets/guide/sif.png",
+   "assets/guide/finsoc.png",
+   "assets/guide/reclub.png",
+   "assets/guide/econ.png",
+   "assets/guide/chess.png",
+   "assets/guide/pcg.png",
+   "assets/guide/entre.png"
+  ],
+  "opp.club_body": [
+   "Students write trading models in Python. Meetings are Thursdays at 6 pm.",
+   "Managing a live stock and bond portfolio. Analysts meet Mondays at 6 pm.",
+   "Workshops prepare members for finance internships Wednesdays at 7 pm.",
+   "Site tours and developer visits. We meet every other Tuesday at 6 pm.",
+   "Members discuss economic news every Friday at 4 pm in Tradewind Hall.",
+   "Weekly casual and rated chess games. Boards are set out Thursdays at 7 pm.",
+   "Weekly team projects for city businesses. Teams meet Sundays at 4 pm.",
+   "A club that helps test business ideas. Meetings are Wednesdays at 8 pm."
+  ],
+  "opp.club_note": [
+   "uses <em>quantitative</em> forecasting models"
+  ],
+  "pro.name": [
+   "Gregory Albrecht",
+   "Colin Brandt",
+   "Rebecca Thorsen",
+   "Keiko Donnelly",
+   "Andrew Hsieh"
+  ],
+  "pro.portrait": [
+   "assets/guide/nu-prof-gregory-albrecht.jpg",
+   "assets/guide/nu-prof-colin-brandt.jpg",
+   "assets/guide/nu-prof-rebecca-thorsen.jpg",
+   "assets/guide/nu-prof-keiko-donnelly.jpg",
+   "assets/guide/nu-prof-andrew-hsieh.jpg"
+  ],
+  "pro.rank": [
+   "Chair, Finance department",
+   "Finance department",
+   "Finance department",
+   "Finance department",
+   "Finance department"
+  ],
+  "pro.bio": [
+   "His research looks at <b>how companies decide between paying dividends and buying back shares.</b>",
+   "He reviewed <b>loans to small manufacturers</b> for seven years as a commercial credit analyst.",
+   "She studies <b>how community banks lend to local firms</b> when interest rates rise.",
+   "Her research examines <b>how interest rate news shifts stock and bond prices.</b>",
+   "His research examines <b>how investors read the notes at the back of an annual report.</b>"
+  ],
+  "pro.course_title": [
+   "BUS 1010 Introduction to Business",
+   "FIN 2100 Principles of Finance",
+   "FIN 3100 Investments",
+   "FIN 3200 Financial Statement Analysis"
+  ],
+  "pro.note": [
+   "",
+   "his cases walk through <em>small business</em> loans",
+   "",
+   "",
+   ""
+  ],
+  "pro.figure_number": [
+   "100%",
+   "2011",
+   "14:1",
+   "212"
+  ],
+  "pro.figure_label": [
+   "of finance majors complete a senior research capstone",
+   "the year {{college.name}} opened, in Lantern Hall",
+   "student-to-faculty ratio",
+   "students in the first class"
+  ],
+  "pro.stand": [
+   "{{college.name}} was founded in <b>2011</b> and has a <b>student-to-faculty ratio of 14:1</b>."
+  ],
+  "pro.more_head": [
+   "More of your Finance faculty"
+  ],
+  "cls.title": [
+   "Meet your fellow <em>{{college.people}}</em>"
+  ],
+  "cls.voice": [
+   "Somewhere in<br>here is<br>your roommate!"
+  ],
+  "cls.verso_note": [
+   "a thrift-shop curator pricing garments",
+   "a podcast host recording musicians",
+   "a stage crew hand pricing prop rentals",
+   "a choir soloist arranging harmonies"
+  ],
+  "cls.recto_note": [
+   "a board-game designer testing win rates",
+   "a ramp builder pricing lumber supplies",
+   "a flea-market seller logging booth fees",
+   "a tournament host pairing brackets"
+  ],
+  "cls.verso_circle": [
+   "assets/guide/nu-class-1.jpg",
+   "assets/guide/nu-class-2.jpg"
+  ],
+  "cls.recto_circle": [
+   "assets/guide/nu-class-3.jpg",
+   "assets/guide/nu-class-4.jpg",
+   "assets/guide/nu-class-5.jpg",
+   "assets/guide/nu-class-6.jpg"
+  ],
+  "cls.note": [
+   "the <em>{{college.pen_colour}}</em> ones run the numbers, like you"
+  ],
+  "cmp.anchor": [
+   "assets/guide/nu-ledger-classroom.jpg"
+  ],
+  "cmp.anchor_caption": [
+   "Ledger Hall,<br><span>your finance classes</span>"
+  ],
+  "cmp.anchor_number": [
+   "1"
+  ],
+  "cmp.anchor_line": [
+   "<b>Your finance classes are here, in Ledger Hall.</b>",
+   "<b>Rotunda Library.</b> Where you study between classes, with the Reading Room at the top."
+  ],
+  "cmp.anchor_note": [
+   "where you take your <em>finance</em> classes"
+  ],
+  "cmp.caption": [
+   "Tradewind Hall",
+   "Wharf Student Center",
+   "Saltmarsh Science Center"
+  ],
+  "cmp.line": [
+   "Home of the Trading Room, where you practice.",
+   "Where you visit student club offices.",
+   "Its rooftop greenhouse opened in 2024."
+  ],
+  "cmp.number": [
+   "2",
+   "3",
+   "4"
+  ],
+  "cmp.note": [
+   "where you practice in the <em>trading room</em>"
+  ],
+  "cmp.alum_from": [
+   "Finance major"
+  ],
+  "cmp.alum_text": [
+   "Modeled capital allocation scenarios for a regional firm during a summer internship. Joined a manufacturing company as a <b>financial analyst</b>."
+  ],
+  "cmp.alum_to": [
+   "<span>Financial analyst</span>"
+  ],
+  "cmp.map": [
+   "<img class=\"m-map\" src=\"assets/guide/campus-map.jpg\" alt=\"{{college.name}} campus map, from the sample guide\">",
+   "<img class=\"m-map\" src=\"assets/guide/campus-map.jpg\" alt=\"\">"
+  ],
+  "cmp.leaders": [
+   "",
+   ""
+  ],
+  "rd.now_label": [
+   "Today"
+  ],
+  "rd.now_task": [
+   "Pay your enrollment deposit by May 1",
+   "Send in your housing application by June 1"
+  ],
+  "car.field": [
+   "Corporate finance"
+  ],
+  "car.field_title": [
+   "Financial analyst",
+   "Credit risk associate",
+   "Investment associate"
+  ],
+  "car.lane_logo": [
+   "assets/guide/employer-nerdindex.png",
+   "assets/guide/employer-nerdlight.png",
+   "assets/guide/employer-nerdride.png",
+   "assets/guide/employer-nerdtally.png",
+   "assets/guide/employer-nerdpay.png",
+   "assets/guide/employer-nerdframe.png"
+  ],
+  "car.lane_title": [
+   "Investment Strategy Director",
+   "Lead Financial Analyst",
+   "Production Financial Analyst",
+   "Lead FP&amp;A Analyst",
+   "Capital Markets Lead",
+   "Technical Revenue Director"
+  ],
+  "car.lane_pay": [
+   "$135,000<small>a year</small>",
+   "$129,000<small>a year</small>",
+   "$133,000<small>a year</small>",
+   "$99,000<small>a year</small>",
+   "$199,000<small>a year</small>",
+   "$235,000<small>a year</small>"
+  ],
+  "car.lane_description": [
+   "This role evaluates equity index data and <span class=\"ul\">publishes market benchmarks</span>.",
+   "This analyst consolidates division data and prepares executive summaries.",
+   "This analyst tracks product manufacturing costs and audits factory inventory.",
+   "This analyst monitors software metrics and <span class=\"ul\">prepares financial forecasts</span>.",
+   "This lead manages credit facilities and monitors corporate liquidity.",
+   "This leader oversees complex revenue recognition and software contracts."
+  ],
+  "car.lane_note": [
+   "like your council ticket revenue <em>models</em>"
+  ],
+  "car.photo": [
+   "assets/guide/nu-office-window.jpg",
+   "assets/guide/nu-career-fair.jpg"
+  ],
+  "car.alum_from": [
+   "Finance major",
+   "Finance major"
+  ],
+  "car.alum_text": [
+   "He analyzed debt schedules and short-term liquidity in student club audits. A commercial bank hired him as a <b>junior credit analyst</b>.",
+   "She tracked bond yields and tested valuation ratios in investment society portfolios. An asset manager brought her on as an <b>investment associate</b>."
+  ],
+  "car.alum_to": [
+   "<span>Junior credit analyst</span>",
+   "<span>Investment associate</span>"
+  ],
+  "rd.title": [
+   "Your Road<br><em>to campus</em>"
+  ],
+  "rd.caption": [
+   "{{college.city}}"
+  ],
+  "rd.destination": [
+   "assets/guide/nu-wharf-bay.jpg"
+  ],
+  "rd.map": [
+   "<img class=\"rd-ground\" src=\"assets/guide/road.jpg\" alt=\"\">",
+   "<img class=\"rd-ground\" src=\"assets/guide/road.jpg\" alt=\"\"> <img class=\"rd-seal\" style=\"left:22pt;top:22pt\" src=\"{{asset:logo.seal}}\" alt=\"{{college.name}} seal\"> <div class=\"ds\" style=\"left:86pt;top:18pt;width:150pt\"> <span class=\"n\">{{college.name}}</span> <span class=\"d\">Aug. 21, 2027</span><span class=\"t\">Move-in day</span> </div>"
+  ],
+  "hst.title": [
+   "History of {{college.name}}"
+  ],
+  "hst.arrival_event": [
+   "Launch Week"
+  ],
+  "hst.year": [
+   "2011",
+   "2015",
+   "2016",
+   "2020",
+   "2024"
+  ],
+  "hst.line": [
+   "{{college.name}} opened in Lantern Hall with 212 students.",
+   "The first class graduated on the lawn at Rotunda Library.",
+   "Tradewind Hall opened with the Trading Room.",
+   "Cooperative Education placed its first students in paid finance work.",
+   "Saltmarsh Science Center opened its rooftop greenhouse."
+  ],
+  "hst.photo": [
+   "assets/guide/nu-hst-2011-lantern.jpg",
+   "assets/guide/nu-hst-2015-bw.jpg",
+   "assets/guide/nu-hst-2016-bw.jpg",
+   "assets/guide/nu-career-fair.jpg",
+   "assets/guide/nu-hst-2024-bw.jpg"
+  ]
+ },
+ "designs": {
+  "bold": {
+   "pth.year_note": [
+    "apply cost estimation to <em>live</em> portfolios"
+   ],
+   "pth.now_note": [
+    "your quantitative forecasting prepares you for corporate finance <em>roles</em>"
+   ],
+   "pth.alum_to": [
+    "Credit risk associate"
+   ],
+   "car.alum_to": [
+    "Junior credit analyst",
+    "Investment associate"
+   ],
+   "car.lane_meta": [
+    "<small>Where</small>New York, NY",
+    "<small>Hours</small>Full-time",
+    "<small>Where</small>Costa Mesa, CA",
+    "<small>Hours</small>Full-time",
+    "<small>Where</small>Foster City, CA",
+    "<small>Hours</small>Full-time",
+    "<small>Where</small>New York, NY",
+    "<small>Hours</small>Full-time",
+    "<small>Where</small>New York, NY",
+    "<small>Hours</small>Full-time",
+    "<small>Where</small>San Francisco, CA",
+    "<small>Hours</small>Full-time"
+   ],
+   "car.lane_description": [
+    "This role evaluates equity index data and publishes market benchmarks.",
+    "This analyst consolidates division data and prepares executive summaries.",
+    "This analyst tracks product manufacturing costs and audits factory inventory.",
+    "This analyst monitors software metrics and prepares financial forecasts.",
+    "This lead manages credit facilities and monitors corporate liquidity.",
+    "This leader oversees complex revenue recognition and software contracts."
+   ],
+   "car.lane_note": [
+    "like your council ticket revenue <em>models</em>"
+   ],
+   "opp.club_title": [
+    "Quant Trading Club",
+    "Student Investment Fund",
+    "Finance Society",
+    "Real Estate Club"
+   ],
+   "opp.club_mark": [
+    "assets/guide/quant.png",
+    "assets/guide/sif.png",
+    "assets/guide/finsoc.png",
+    "assets/guide/reclub.png"
+   ],
+   "opp.feature_photo": [
+    "assets/guide/nu-club-meeting.jpg"
+   ],
+   "opp.group_title": [
+    "More in Finance"
+   ],
+   "pro.figure_number": [
+    "14:1",
+    "100%",
+    "2011",
+    "212"
+   ],
+   "pro.figure_label": [
+    "student-to-faculty ratio",
+    "of finance majors complete a senior research capstone",
+    "the year {{college.name}} opened, in Lantern Hall",
+    "students in the first class"
+   ],
+   "cls.note": [
+    "the <em>{{college.pen_colour}}</em> ones run the numbers, like you"
+   ],
+   "cls.verso_circle": [
+    "assets/guide/nu-lawn-community.jpg",
+    "assets/guide/nu-lawn-community.jpg"
+   ],
+   "opp.feature_reason": [
+    "For the council budgets you modeled",
+    "For the parts inventory you kept",
+    "For the ticket revenue you projected"
+   ]
+  }
+ }
+}

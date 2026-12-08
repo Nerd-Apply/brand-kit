@@ -1,0 +1,53 @@
+/*
+ * Nerd Apply brand tokens. The one copy: every repo imports this file and never redefines these.
+ *   @import "@nerdapply/shared/tokens/tokens.css";
+ * Every name is prefixed --nd- so it cannot collide with a host app's own variables. An app maps
+ * its own names onto these (e.g. --primary: var(--nd-blue)).
+ *
+ * Taken from the board (nerdapply-pipeline apps/web/app/globals.css, 20 Oct 2026) and the brand
+ * rules in its CLAUDE.md: Nerd Apply blue for actions, a cool grey scale for surfaces, Albert Sans,
+ * soft panels, few borders. tokens.ts holds the same values for code.
+ */
+:root {
+  /* Brand */
+  --nd-blue: #2463eb; /* actions, focus */
+  --nd-blue-hover: #1a56db;
+  --nd-link: #0440c3; /* CLAUDE.md's link colour; the board draws links in #1a56db today */
+  --nd-tint: #eef3fe;
+  --nd-tint-2: #dde7fd;
+  --nd-focus: rgba(36, 99, 235, 0.22);
+
+  /* Cool grey scale, darkest to lightest */
+  --nd-ink: #101828;
+  --nd-ink-2: #344054;
+  --nd-ink-3: #475467;
+  --nd-ink-4: #667085;
+  --nd-grey-400: #98a2b3;
+  --nd-line-strong: #d0d5dd;
+  --nd-line: #e4e7ec;
+  --nd-surface-2: #e6e9ef;
+  --nd-column: #e9edf3;
+  --nd-surface: #f2f4f7;
+  --nd-canvas: #f4f6fa;
+  --nd-surface-hover: #f8f9fb;
+  --nd-white: #ffffff;
+
+  /* Colour means one of us must act: red is late or at risk. Nothing else is coloured. */
+  --nd-red: #d92d20;
+
+  /* Type: Albert Sans only, on a 13 / 14 / 16 / 22 / 32 scale */
+  --nd-font: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --nd-text-xs: 13px;
+  --nd-text-sm: 14px;
+  --nd-text-md: 16px;
+  --nd-text-lg: 22px;
+  --nd-text-xl: 32px;
+
+  /* Shape */
+  --nd-radius: 10px;
+  --nd-shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --nd-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --nd-shadow-raised: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --nd-shadow-menu: 0 12px 24px -6px rgba(16, 24, 40, 0.12), 0 2px 6px -1px rgba(16, 24, 40, 0.06);
+  --nd-shadow-page: 0 24px 48px -12px rgba(16, 24, 40, 0.18), 0 4px 12px -2px rgba(16, 24, 40, 0.06);
+}

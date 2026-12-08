@@ -1,0 +1,63 @@
+# The base CI every Nerd Apply repo inherits (nerdapply-pipeline DECISIONS TM26). Managed by the repo
+# kit: never edit it in a repo. It checks out nerdapply_shared at main and runs nd-ci, so a change to
+# the base reaches every repo on its next push. Depot, never GitHub Actions (TM9). Reports `ci / check`,
+# the check main requires (.github/rulesets/).
+#
+# nd-ci runs: a secret scan; install from the lockfile; typecheck, lint, test, build and format:check
+# when package.json defines them; nd-layout (the one file system); nd-guard (slices and doors);
+# dependency-cruiser (imports only point down); the base checks in codebase/ci/, including aws
+# (no AWS SDK use, Terraform, CloudFormation, CDK, SAM, Pulumi or database schema; those live in
+# NerdApply_Infra_AWS); then the repo's own checks, package.json "ci:extra".
+# A repo adds checks only through "ci:extra".
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  # Every night too, so a repo nobody pushed to still learns when the base or its tools moved on.
+  schedule:
+    - cron: "0 7 * * *"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: depot-ubuntu-24.04
+    timeout-minutes: 30
+    # Postgres is the one database (STANDARD.md §6): every repo's tests get one, each test file its
+    # own fresh database (packages/db testing door). It is Postgres 16 with pgvector, so a repo's
+    # `CREATE EXTENSION vector` works. The tag is pinned: pgvector 0.8.0 on Postgres 16.
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app" --health-interval 2s --health-timeout 2s --health-retries 20
+    env:
+      DATABASE_URL: postgres://app:app@localhost:5432/app_test
+      TEST_DATABASE_URL: postgres://app:app@localhost:5432/app_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # nd-guard compares guards.debt.json with origin/dev, so it needs the history.
+          fetch-depth: 0
+      # The shared tools, read with nerdapply-shared's read-only deploy key (a Depot secret for
+      # every repo, DECISIONS TM17).
+      - uses: actions/checkout@v4
+        with:
+          repository: Nerd-Apply/nerdapply_shared
+          ref: main
+          path: .nerdapply-shared
+          ssh-key: ${{ secrets.NERDAPPLY_SHARED_DEPLOY_KEY }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Base CI (nd-ci)
+        run: node .nerdapply-shared/codebase/bin/nd-ci.mjs

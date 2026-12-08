@@ -1,0 +1,300 @@
+/**
+ * book-viewer.css: the room a booklet is read in, and the controls in front of it.
+ *
+ * Everything is scoped under .na-book, so a page can hold more than one book
+ * and nothing leaks into the host. The book fills whatever box it is given:
+ * size the element you mount it in (height included) and the book fits itself.
+ * The bar's layout answers to the book's own width (container queries), not
+ * the window's, so it behaves the same in a sidebar as in a full screen.
+ *
+ * The controls are brand.css pills (.na-pill, .na-bar, .na-folio). This sheet
+ * places them and never restyles them. Every page is a picture of a leaf that
+ * was designed elsewhere; nothing here styles a page's contents.
+ */
+
+.na-book {
+  --na-book-bar-h: 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: var(--na-font-sans, 'Albert Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  color: var(--na-ink, #181d27);
+}
+
+.na-book *,
+.na-book *::before,
+.na-book *::after {
+  box-sizing: border-box;
+}
+
+/* ---- the stage ----------------------------------------------------------- */
+
+.na-book__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * The book is laid out at true leaf size (US Letter at 96dpi unless told
+ * otherwise) and fitted with `zoom`, never a transform: page-flip promotes each
+ * sheet to a composited 3D layer, and a composited layer is rasterised at its
+ * own size then resampled, which softens everything on it. `zoom` re-runs
+ * layout at the final size instead, so a 2x picture is sampled once.
+ */
+.na-book__scaler {
+  transform-origin: center center;
+  /* Above the click zones, so a link on a leaf takes its own click
+     (viewer.ts turns the page for a click anywhere else on the book). */
+  position: relative;
+  z-index: 11;
+  cursor: e-resize;
+}
+
+.na-book__scaler[data-side='prev'] {
+  cursor: w-resize;
+}
+
+.na-book__scaler[data-side='end'] {
+  cursor: default;
+}
+
+.na-book__page a {
+  cursor: pointer;
+}
+
+.na-book__page {
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(24, 29, 39, 0.08),
+    0 18px 48px rgba(24, 29, 39, 0.16);
+}
+
+.na-book__page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * THE GUTTER. Two white leaves butted edge to edge read as one wide sheet, so
+ * each leaf carries a shade on its inner edge and a hairline at the fold. On an
+ * ::after overlay because the opaque picture would paint over an inset shadow,
+ * and being part of the page means the shading turns as the page turns.
+ */
+.na-book__page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.na-book[data-mode='spread'] .na-book__page--left::after {
+  background: linear-gradient(to left, rgba(24, 29, 39, 0.16), rgba(24, 29, 39, 0) 56px);
+  border-right: 1px solid rgba(24, 29, 39, 0.2);
+}
+
+.na-book[data-mode='spread'] .na-book__page--right::after {
+  background: linear-gradient(to right, rgba(24, 29, 39, 0.16), rgba(24, 29, 39, 0) 56px);
+  border-left: 1px solid rgba(24, 29, 39, 0.2);
+}
+
+/* ---- click to turn ------------------------------------------------------- */
+/*
+ * Half the stage each, ABOVE the book. page-flip's own mouse handling is off
+ * (it hit-tests against unzoomed coordinates, so a drag lands on the wrong
+ * leaf) and these two zones replace it: clicking the page you are looking at
+ * turns it, which is what a reader expects a page to do.
+ */
+.na-book__zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 10;
+}
+
+.na-book__zone--prev {
+  left: 0;
+  cursor: w-resize;
+}
+
+.na-book__zone--next {
+  right: 0;
+  cursor: e-resize;
+}
+
+.na-book__zone[data-end='1'] {
+  cursor: default;
+}
+
+/* ---- the side arrows (controls.arrows) ------------------------------------ */
+/*
+ * The one button set's round icon pill, just outside either edge of the open
+ * book, level with its middle (--na-book-half is set by viewer.ts as it fits
+ * the book), never closer to the stage's edge than 12px. viewer.ts fits the
+ * book inside the room they need (ARROW_ROOM: 52px of button and 12px either
+ * side of it). Gone at the end
+ * they lead off, as a browser's own back and forward arrows grey out.
+ */
+.na-book__arrow.na-pill {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  /* They follow the book as it recentres on a cover, over the turn's own time. */
+  transition:
+    opacity 0.2s ease,
+    left 0.7s ease,
+    right 0.7s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.na-book__arrow--prev {
+  left: max(12px, calc(50% - var(--na-book-half, 50vw) - 76px));
+}
+
+.na-book__arrow--next {
+  right: max(12px, calc(50% - var(--na-book-half, 50vw) - 76px));
+}
+
+.na-book__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.na-book__arrow svg {
+  margin: 0;
+}
+
+/* ---- the bar ------------------------------------------------------------- */
+
+.na-book__bar {
+  flex: 0 0 var(--na-book-bar-h);
+  height: var(--na-book-bar-h);
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 var(--na-chrome-x, 32px);
+}
+
+.na-book__bar .na-pill svg {
+  margin-left: -2px;
+}
+
+.na-book__folio {
+  min-width: 150px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.na-book__spacer {
+  flex: 1 1 auto;
+}
+
+/* Bottom left: which report this is. Never another entity's name. */
+.na-book__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--na-ink-3, #535862);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Under 900px of book the bar cannot hold the title and the download as well
+   as the controls, and the controls are the ones a reader needs. */
+@container (max-width: 900px) {
+  .na-book__title,
+  .na-book__download {
+    display: none;
+  }
+}
+
+/* Narrow: only the turning controls and the folio. If a long folio still
+   pushes past the edge the bar scrolls sideways rather than clipping. */
+@container (max-width: 700px) {
+  .na-book__bar {
+    gap: 6px;
+    padding: 0 12px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .na-book__spacer {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .na-book__bar .na-pill {
+    flex: 0 0 auto;
+    padding: 0 12px;
+  }
+
+  .na-book__fullscreen {
+    display: none;
+  }
+
+  .na-book__folio {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+}
+
+.na-book__hint {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  z-index: 20;
+  font-size: 11px;
+  color: var(--na-ink-4, #717680);
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.na-book__hint[data-gone='1'] {
+  opacity: 0;
+}
+
+.na-book__boot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--na-ink-4, #717680);
+  z-index: 20;
+}
+
+.na-book__boot[hidden] {
+  display: none;
+}
+
+/* A full-screen book still needs a ground behind it. */
+.na-book:fullscreen {
+  background: var(--na-white, #fff);
+}

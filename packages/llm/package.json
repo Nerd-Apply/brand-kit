@@ -1,0 +1,17 @@
+{
+  "//": "A template from the nerdapply-shared repo kit. Rename @repo/llm to your repo's scope (the pipeline uses @pipeline/llm). This file is yours to edit. Only src/model.ts, vertex.ts, spend.ts and price.ts are managed. Your prompts and model work sit beside them in this package and call generate(), callStructured() or callText().",
+  "name": "@repo/llm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./model": "./src/model.ts",
+    "./vertex": "./src/vertex.ts",
+    "./spend": "./src/spend.ts",
+    "./price": "./src/price.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.28.0",
+    "zod": "4.6.5"
+  }
+}

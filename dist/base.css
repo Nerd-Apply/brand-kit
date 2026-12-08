@@ -1,0 +1,18 @@
+/**
+ * base.css: opt-in element defaults for a page that is wholly Nerd Apply
+ * (a viewer, a marketing page). Do not import into an app that has its own.
+ */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--na-white);
+  color: var(--na-ink);
+  font-family: var(--na-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}

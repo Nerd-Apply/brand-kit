@@ -1,0 +1,212 @@
+{
+ "about": "Nerd University's kit for the design survey. Nerd University is Nerd Apply's fictional sample college; its one source is the sample guide (NerdApply_Sales_Demos/sample-guides/John_Doe_-_Nerd_University_Opportunity_Guide_for_John_Doe__preview.pdf). Colours: accent #0A4FA6, deep and night #0B2E63 and gold #B8862B are Nerd University's own (NerdApply_Sales_Demos/schools/nerdu-v3/data.js, the --gc, --gc2 and colB it is drawn with); accent-light #004EA0 is the guide's cover band; ink #1E1E20, warm-gray #787874 and gray #949490 are measured off the guide's pages. The guide's tan page ground is not used: paper is white. Fonts: the guide's serif is Libre Baskerville and its sans Albert Sans (Nerd Apply's brand pair, brand-kit tokens font.serif and font.sans), both OFL, from fontsource; IBM Plex Mono (OFL) as the designs have it; the pen stays Caveat. The guide writes its notes in red; here they take the accent, so the pen colour word is blue.",
+ "college": {
+  "name": "Nerd University",
+  "short": "Nerd U",
+  "city": "South San Francisco",
+  "people": "Nerds",
+  "person": "Nerd",
+  "pen_colour": "blue"
+ },
+ "colors": {
+  "accent": "#0A4FA6",
+  "accent-dark": "#0B2E63",
+  "accent-light": "#004EA0",
+  "deep": "#0B2E63",
+  "gold": "#B8862B",
+  "ink": "#1E1E20",
+  "night": "#0B2E63",
+  "warm-gray": "#787874",
+  "gray": "#949490",
+  "paper": "#FFFFFF",
+  "light": "#F1F1F1"
+ },
+ "fonts": {
+  "og-display": [
+   {
+    "weight": 400,
+    "style": "normal",
+    "file": "assets/fonts/libre-baskerville-400-normal.woff2"
+   },
+   {
+    "weight": 400,
+    "style": "italic",
+    "file": "assets/fonts/libre-baskerville-400-italic.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "normal",
+    "file": "assets/fonts/libre-baskerville-700-normal.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "italic",
+    "file": "assets/fonts/libre-baskerville-700-italic.woff2"
+   }
+  ],
+  "og-text": [
+   {
+    "weight": 400,
+    "style": "normal",
+    "file": "assets/fonts/libre-baskerville-400-normal.woff2"
+   },
+   {
+    "weight": 400,
+    "style": "italic",
+    "file": "assets/fonts/libre-baskerville-400-italic.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "normal",
+    "file": "assets/fonts/libre-baskerville-700-normal.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "italic",
+    "file": "assets/fonts/libre-baskerville-700-italic.woff2"
+   }
+  ],
+  "og-sans": [
+   {
+    "weight": 200,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-200-normal.woff2"
+   },
+   {
+    "weight": 200,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-200-italic.woff2"
+   },
+   {
+    "weight": 300,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-300-normal.woff2"
+   },
+   {
+    "weight": 300,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-300-italic.woff2"
+   },
+   {
+    "weight": 400,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-400-normal.woff2"
+   },
+   {
+    "weight": 400,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-400-italic.woff2"
+   },
+   {
+    "weight": 500,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-500-normal.woff2"
+   },
+   {
+    "weight": 500,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-500-italic.woff2"
+   },
+   {
+    "weight": 600,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-600-normal.woff2"
+   },
+   {
+    "weight": 600,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-600-italic.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-700-normal.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-700-italic.woff2"
+   },
+   {
+    "weight": 900,
+    "style": "normal",
+    "file": "assets/fonts/albert-sans-900-normal.woff2"
+   },
+   {
+    "weight": 900,
+    "style": "italic",
+    "file": "assets/fonts/albert-sans-900-italic.woff2"
+   }
+  ],
+  "og-mono": [
+   {
+    "weight": 300,
+    "style": "normal",
+    "file": "assets/fonts/ibm-plex-mono-300-normal.woff2"
+   },
+   {
+    "weight": 300,
+    "style": "italic",
+    "file": "assets/fonts/ibm-plex-mono-300-italic.woff2"
+   },
+   {
+    "weight": 600,
+    "style": "normal",
+    "file": "assets/fonts/ibm-plex-mono-600-normal.woff2"
+   },
+   {
+    "weight": 600,
+    "style": "italic",
+    "file": "assets/fonts/ibm-plex-mono-600-italic.woff2"
+   }
+  ],
+  "og-pen": [
+   {
+    "weight": 400,
+    "style": "normal",
+    "file": "assets/fonts/handwriting/caveat-latin-400-normal.woff2"
+   },
+   {
+    "weight": 500,
+    "style": "normal",
+    "file": "assets/fonts/handwriting/caveat-latin-500-normal.woff2"
+   },
+   {
+    "weight": 600,
+    "style": "normal",
+    "file": "assets/fonts/handwriting/caveat-latin-600-normal.woff2"
+   },
+   {
+    "weight": 700,
+    "style": "normal",
+    "file": "assets/fonts/handwriting/caveat-latin-700-normal.woff2"
+   }
+  ]
+ },
+ "assets": {
+  "logo.seal": "assets/guide/seal.png",
+  "drawing.campus": "assets/guide/campus-map.jpg",
+  "photo.crowd": "assets/guide/nu-lawn-community.jpg",
+  "photo.research": "assets/guide/nu-saltmarsh.jpg",
+  "photo.talk": "assets/guide/nu-career-fair.jpg",
+  "photo.lab": "assets/guide/nu-hst-2024-bw.jpg",
+  "photo.class": "assets/guide/nu-office-window.jpg",
+  "photo.project": "assets/guide/nu-club-meeting.jpg",
+  "photo.fieldwork": "assets/guide/nu-oak-walk.jpg",
+  "photo.graduation": "assets/guide/nu-back-dusk.jpg",
+  "photo.seminar": "assets/guide/nu-library-study.jpg",
+  "photo.campus_1": "assets/guide/nu-trading-room.jpg",
+  "photo.campus_2": "assets/guide/nu-wharf-center.jpg",
+  "photo.campus_3": "assets/guide/nu-saltmarsh.jpg"
+ },
+ "never": [
+  "Airbnb",
+  "Anduril",
+  "Datadog",
+  "Figma",
+  "Moderna",
+  "Stripe",
+  "Zoox",
+  "S&P Global"
+ ]
+}

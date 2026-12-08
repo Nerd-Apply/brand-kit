@@ -1,0 +1,19 @@
+{
+  "//": "A template from the nerdapply-shared repo kit. Rename @repo/db to your repo's scope (the pipeline uses @pipeline/db). This file is yours to edit. Only src/client.ts, url.ts, rds-ca.ts, orm.ts, migrate.ts and testing.ts are managed. src/repo/ is this repo's queries. Schema and migrations are not: they live in NerdApply_Infra_AWS/db/<name>/. The managed files reach packages/kernel by relative path, so the kernel's own dependencies must be installed there.",
+  "name": "@repo/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.ts",
+    "./url": "./src/url.ts",
+    "./orm": "./src/orm.ts",
+    "./migrate": "./src/migrate.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  }
+}

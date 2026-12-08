@@ -1,0 +1,21 @@
+{
+  "name": "workflows-maintainers-only",
+  "target": "push",
+  "enforcement": "active",
+  "conditions": {},
+  "rules": [
+    {
+      "type": "file_path_restriction",
+      "parameters": {
+        "restricted_file_paths": [".depot/**", ".github/**", ".githooks/**"]
+      }
+    }
+  ],
+  "bypass_actors": [
+    {
+      "actor_id": 5,
+      "actor_type": "RepositoryRole",
+      "bypass_mode": "always"
+    }
+  ]
+}

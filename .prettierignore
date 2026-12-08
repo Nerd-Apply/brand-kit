@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+out
+pnpm-lock.yaml
+package-lock.json
+**/migrations/**
+**/generated/**
+apps/*/design/**
+.nerdapply-shared

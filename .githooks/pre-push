@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Block direct pushes to main (REPO-RULES.md, nerdapply-pipeline DECISIONS TM24). main is reached
+# only by a dev -> main PR. dev takes direct pushes; GitHub only stops force pushes and deleting it.
+# Installed by `pnpm install` (a `prepare` script sets core.hooksPath to .githooks), or by
+# `git config core.hooksPath .githooks`. GitHub's rulesets refuse a push to main too.
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo ""
+    echo "  Direct pushes to 'main' are blocked."
+    echo "  Push to 'dev' (or your own branch) and open a PR from dev into main."
+    echo ""
+    exit 1
+  fi
+done
+
+exit 0

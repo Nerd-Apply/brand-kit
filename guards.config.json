@@ -1,0 +1,103 @@
+{
+  "$comment": "nd-guard rules (nerdapply-shared codebase/STANDARD.md, ARCHITECTURE.md). Planted by the repo kit. Add doors as the repo grows; a new rule starts with nd-guard debt --write.",
+  "exclude": ["**/node_modules/**", "**/.next/**", "**/dist/**", "**/generated/**", "**/*.generated.ts", "apps/*/design/**"],
+  "doors": [
+    {
+      "name": "db",
+      "why": "Only packages/db writes queries (STANDARD.md §4, §6). The shared door packages/db/src/client.ts opens the database.",
+      "files": ["{apps,packages,workers,scripts}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/db/**", "**/tests/**", "**/*.test.ts"],
+      "match": "from \"drizzle-orm"
+    },
+    {
+      "name": "env",
+      "why": "One module reads environment variables: the shared door packages/kernel/src/env.ts.",
+      "files": ["{apps,packages,workers}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/kernel/src/env.ts", "**/tests/**", "**/*.test.ts", "**/next.config.*"],
+      "match": "process\\.env\\."
+    },
+    {
+      "name": "secrets",
+      "why": "One module reads the secret store: the shared door packages/kernel/src/secrets.ts.",
+      "files": ["{apps,packages,workers,scripts}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/kernel/src/secrets.ts"],
+      "match": "GetSecretValueCommand"
+    },
+    {
+      "name": "s3",
+      "why": "One module makes S3 clients: the shared door packages/kernel/src/s3.ts.",
+      "files": ["{apps,packages,workers,scripts}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/kernel/src/s3.ts"],
+      "match": "new S3Client"
+    },
+    {
+      "name": "log",
+      "why": "One scrubbed logger: the shared door packages/kernel/src/log.ts.",
+      "files": ["{apps,packages,workers}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/kernel/src/log.ts", "**/scripts/**", "**/tests/**", "**/*.test.ts"],
+      "match": "console\\.(log|info|warn|error|debug)\\("
+    },
+    {
+      "name": "ai",
+      "why": "Every model call goes through packages/llm. The shared door packages/llm/src/model.ts caps and meters it.",
+      "files": ["{apps,packages,workers,scripts}/**/*.{ts,tsx,mts}"],
+      "door": ["packages/llm/**"],
+      "match": "from \"(@google/genai|@google-cloud/vertexai|openai|@anthropic-ai/sdk)"
+    },
+    {
+      "name": "raw-hex",
+      "why": "Colours come from the tokens and components/ds (STANDARD.md §5).",
+      "files": ["apps/*/{app,features,shared}/**/*.tsx"],
+      "door": ["apps/*/components/{ui,ds}/**"],
+      "match": "#[0-9a-fA-F]{6}\\b"
+    },
+    {
+      "name": "routes",
+      "why": "Every in-app link comes from the app's routes module, lib/routes.ts. No hardcoded href=\"/...\".",
+      "files": ["apps/*/{app,features,shared,components}/**/*.tsx"],
+      "door": ["apps/*/lib/routes.ts"],
+      "match": "href=[\"{`]+/"
+    },
+    {
+      "name": "dates",
+      "why": "Dates shown to people come from one formatter, lib/dates.ts.",
+      "files": ["apps/*/{app,features,shared,components}/**/*.{ts,tsx}"],
+      "door": ["apps/*/lib/dates.ts", "**/tests/**"],
+      "match": "(toLocaleDateString|toLocaleTimeString|Intl\\.DateTimeFormat)"
+    },
+    {
+      "name": "numbers",
+      "why": "Numbers shown to people come from one formatter, lib/numbers.ts.",
+      "files": ["apps/*/{app,features,shared,components}/**/*.{ts,tsx}"],
+      "door": ["apps/*/lib/numbers.ts", "**/tests/**"],
+      "match": "(\\.toLocaleString\\(|Intl\\.NumberFormat)"
+    },
+    {
+      "name": "toasts",
+      "why": "Toasts go through one module, lib/toast.ts.",
+      "files": ["apps/*/{app,features,shared,components}/**/*.{ts,tsx}"],
+      "door": ["apps/*/lib/toast.ts", "apps/*/components/ui/**"],
+      "match": "from \"(sonner|react-hot-toast|react-toastify)\""
+    }
+  ],
+  "structure": {
+    "top": {
+      "apps/*": ["app", "features", "shared", "components", "lib", "design", "public"],
+      "packages/*": ["src", "tests", "scripts"],
+      "packages/db": ["src", "tests", "scripts", "schema", "migrations"],
+      "workers": ["src", "tests", "scripts"],
+      "workers/src": ["handlers"]
+    },
+    "slices": ["apps/*/features/*", "apps/*/shared/*"],
+    "kinds": {
+      "components": "\\.(tsx|css)$",
+      "hooks": "^use[-A-Za-z0-9]*\\.tsx?$",
+      "server": "\\.ts$",
+      "logic": "\\.ts$",
+      "tests": "\\.test\\.tsx?$",
+      "patches": "\\.(mjs|ts)$",
+      "generated": "."
+    }
+  },
+  "size": { "files": ["{apps,packages,workers}/**/*.{ts,tsx}"], "maxLines": 500 }
+}

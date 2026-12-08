@@ -1,0 +1,54 @@
+{
+ "about": "John Doe at Nerd University: the student lines of the sample guide (cover, page 3, page 4). Home Boise, Idaho; admitted for Finance; GPA 3.75; SAT 1380; student council event budgets and ticket revenue; spare parts and receipts at a bicycle repair shop.",
+ "values": {
+  "cvr.kicker": [
+   "Admitted for Fall 2027"
+  ],
+  "cvr.student_name": [
+   "<span class=\"f\">John</span><span class=\"l\">Doe</span>"
+  ],
+  "wcy.name": [
+   "John<br>Doe"
+  ],
+  "wcy.meta": [
+   "From Boise, Idaho"
+  ],
+  "wcy.class_year": [
+   "Class of 2031"
+  ],
+  "cls.class_year": [
+   "Class of 2031"
+  ],
+  "hst.arrival_year": [
+   "2027"
+  ],
+  "wcy.fact_label": [
+   "What you did",
+   "Where you worked",
+   "What you kept"
+  ],
+  "wcy.fact_text": [
+   "Modeled expenses for student council events",
+   "A local bicycle repair shop",
+   "Spare parts inventory and receipts"
+  ],
+  "wcy.reading": [
+   "Model it,<br>then <em>run</em> it."
+  ],
+  "wcy.note": [
+   "your spreadsheet modeling shows you are ready"
+  ]
+ },
+ "designs": {
+  "bold": {
+   "wcy.class_year": [
+    "<span>Class of</span><b>2031</b>"
+   ],
+   "wcy.fact_text": [
+    "<span class=\"bk-ul\">Modeled expenses<svg class=\"wv\" viewBox=\"0 0 100 6\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path class=\"st\" vector-effect=\"non-scaling-stroke\" d=\"M1 3.4C9 1.2 15 4.8 24 3.1S38 1.6 47 3.6S63 4.9 72 2.6S90 1.9 99 3.4\"/></svg></span> for student council events",
+    "A local bicycle repair shop",
+    "Spare parts inventory and receipts"
+   ]
+  }
+ }
+}

@@ -1,0 +1,421 @@
+<!doctype html>
+<!--
+  The brand kit's home page: everything in the kit, on one page, drawn from the kit's own files so it can never drift.
+    logos        assets/index.json (each file's source: assets/README.md)
+    colours, type, space, radius, shadow   tokens/tokens.json
+    buttons and components                 dist/brand.css, the real classes
+    template books                         guides' current survey designs filled for Nerd University, read in the book
+                                           viewer; `pnpm shelf` builds them into examples/public/books/ (ignored)
+    Nerd University                        nerd-university/kit.json (colours) and the designs' generated pictures
+
+  `pnpm example` serves the repo root: open http://localhost:3600/examples/. ?pdf=<url> opens one PDF in the viewer
+  instead, as this page did before.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nerd Apply brand kit</title>
+    <link rel="icon" href="../assets/logo/favicon-32.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="../dist/brand.css" />
+    <link rel="stylesheet" href="../dist/base.css" />
+    <link rel="stylesheet" href="../dist/book-viewer.css" />
+    <script type="importmap">
+      { "imports": { "page-flip/": "../node_modules/page-flip/" } }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+      html, body { margin: 0; background: #fff; color: var(--na-ink); font-family: var(--na-font-sans); }
+      code, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }
+
+      /* The frame: a side menu that stays, and one long column. */
+      .kit { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+      .side { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 28px 20px; border-right: 1px solid var(--na-line); display: flex; flex-direction: column; gap: 28px; background: var(--na-gray-50); }
+      .side img { width: 150px; }
+      .side nav { display: grid; gap: 2px; }
+      .side nav a { color: var(--na-ink-2); text-decoration: none; font-size: 14px; padding: 7px 10px; border-radius: 8px; }
+      .side nav a:hover { background: var(--na-gray-150); color: var(--na-ink); }
+      .side nav a.on { background: var(--na-brand-tint); color: var(--na-brand-600); font-weight: 600; }
+      .side small { color: var(--na-ink-4); font-size: 12px; margin-top: auto; line-height: 1.5; }
+      main { min-width: 0; }
+      .sec { padding: 72px clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--na-line); }
+      .sec > header { max-width: 720px; margin-bottom: 36px; }
+      .sec h2 { font-family: var(--na-font-serif); font-weight: 400; font-size: 36px; line-height: 1.15; margin: 8px 0 10px; }
+      .sec h3 { font-size: 15px; font-weight: 600; margin: 40px 0 14px; }
+      .sec h3:first-of-type { margin-top: 0; }
+      .sec header p, .note { color: var(--na-ink-3); font-size: 15px; line-height: 1.55; margin: 0; }
+      .note { margin: -6px 0 16px; font-size: 14px; }
+      .hero { padding-top: 88px; padding-bottom: 88px; background: var(--na-gray-50) url(../assets/texture/wave.webp) right center / cover no-repeat; }
+      .hero h1 { font-family: var(--na-font-serif); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.05; margin: 12px 0 16px; max-width: 760px; }
+      .hero p { font-size: 18px; color: var(--na-ink-2); max-width: 620px; line-height: 1.55; margin: 0; }
+
+      /* Logos */
+      .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+      .tile { border: 1px solid var(--na-line); border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+      .tile.wide { grid-column: span 2; }
+      .tile figure { margin: 0; height: 170px; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; overflow: hidden; }
+      .tile figure.light { background: #fff; border-bottom: 1px solid var(--na-line); }
+      .tile figure.dark { background: #0B2E63; }
+      .tile figure.wide { padding: 0; }
+      .tile figure img { width: 100%; height: 100%; object-fit: contain; }
+      .tile figure img.small { width: auto; height: auto; }
+      .tile figure.wide img { width: 100%; height: 100%; object-fit: cover; }
+      .tile div { padding: 14px 16px 16px; display: grid; gap: 4px; }
+      .tile b { font-size: 14px; }
+      .tile span { font-size: 13px; color: var(--na-ink-3); line-height: 1.45; }
+      .tile a { font-size: 12px; color: var(--na-brand-600); text-decoration: none; font-family: 'IBM Plex Mono', monospace; }
+
+      /* Colours */
+      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+      .sw { all: unset; cursor: copy; border-radius: 12px; border: 1px solid var(--na-line); overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+      .sw i { display: block; height: 76px; border-bottom: 1px solid rgb(0 0 0 / 0.05); }
+      .sw span { padding: 10px 12px 12px; display: grid; gap: 2px; }
+      .sw b { font-size: 13px; }
+      .sw code { color: var(--na-ink-3); font-size: 11px; }
+      .sw small { color: var(--na-ink-4); font-size: 11.5px; line-height: 1.35; margin-top: 3px; }
+      .sw:focus-visible { outline: 2px solid var(--na-blue); outline-offset: 2px; }
+      .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--na-ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 100; }
+      .toast.on { opacity: 1; }
+
+      /* Type */
+      .faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+      .face { border: 1px solid var(--na-line); border-radius: 14px; padding: 24px; }
+      .face .big { font-size: 64px; line-height: 1; margin: 6px 0 14px; }
+      .face p { margin: 0; color: var(--na-ink-3); font-size: 14px; line-height: 1.5; }
+      .scale { display: grid; gap: 4px; }
+      .scale div { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--na-line); }
+      .scale code { color: var(--na-ink-3); }
+
+      /* Space, radius, shadow */
+      .bars { display: grid; gap: 8px; }
+      .bars div { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 16px; }
+      .bars i { display: block; height: 14px; background: var(--na-blue); border-radius: 3px; }
+      .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+      .shapes figure { margin: 0; display: grid; gap: 10px; font-size: 13px; }
+      .shapes figure i { display: block; height: 96px; background: #fff; border: 1px solid var(--na-gray-300); }
+      .shapes figure.sh i { border-color: transparent; border-radius: 12px; }
+      .shapes figcaption code { color: var(--na-ink-3); display: block; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .rowlabel { font-size: 12px; color: var(--na-ink-4); width: 100%; margin-top: 10px; }
+      .stage { border: 1px solid var(--na-line); border-radius: 14px; padding: 28px; display: grid; gap: 16px; }
+      .stage.dark { background: #0B2E63; border-color: #0B2E63; }
+      .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+
+      /* Books */
+      .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px; margin-bottom: 36px; }
+      .shelf button { all: unset; cursor: pointer; display: grid; gap: 10px; }
+      .shelf img { width: 100%; aspect-ratio: 612 / 792; object-fit: cover; border-radius: 4px; display: block; box-shadow: 0 18px 36px -16px rgb(0 10 24 / 0.45), 0 4px 10px -4px rgb(0 10 24 / 0.2); transition: transform 0.25s; }
+      .shelf button:hover img { transform: translateY(-4px); }
+      .shelf button:focus-visible { outline: 2px solid var(--na-focus); outline-offset: 6px; border-radius: 6px; }
+      .shelf b { font-size: 15px; font-weight: 600; }
+      .shelf small { color: var(--na-ink-3); font-size: 13px; line-height: 1.45; }
+      .shelf [aria-current="true"] b { color: var(--na-brand-600); }
+      .shelf [aria-current="true"] img { outline: 3px solid var(--na-brand-600); outline-offset: 5px; }
+      #book { height: 86vh; min-height: 560px; border-radius: 16px; background: var(--na-gray-100); padding: 24px 8px 8px; box-sizing: border-box; }
+
+      /* Nerd University */
+      .pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+      .pics figure { margin: 0; display: grid; gap: 4px; }
+      .pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: var(--na-gray-150); }
+      .pics img.contain { object-fit: contain; padding: 8px; box-sizing: border-box; }
+      .pics figcaption { font-size: 11px; color: var(--na-ink-4); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .empty { color: var(--na-ink-3); }
+      .empty code { background: var(--na-gray-100); padding: 2px 6px; border-radius: 4px; }
+
+      body.solo .kit { display: none; }
+      body.solo #book { position: fixed; inset: 0; height: auto; border-radius: 0; }
+
+      @media (max-width: 900px) {
+        .kit { grid-template-columns: 1fr; }
+        .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+        .side nav { display: flex; flex-wrap: wrap; }
+        .side small { display: none; }
+        .tile.wide { grid-column: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kit">
+      <aside class="side">
+        <img src="../assets/logo/one-line.svg" alt="Nerd Apply" />
+        <nav id="nav">
+          <a href="#logos">Logos</a>
+          <a href="#colours">Colours</a>
+          <a href="#type">Type</a>
+          <a href="#space">Space, radius, shadow</a>
+          <a href="#buttons">Buttons</a>
+          <a href="#components">Components</a>
+          <a href="#marketing">Marketing layer</a>
+          <a href="#books">Template books</a>
+          <a href="#nerd-university">Nerd University</a>
+        </nav>
+        <small>Everything here is read from the kit's own files. Change the kit, and this page follows. Click a colour to copy it.</small>
+      </aside>
+
+      <main>
+        <section class="sec hero">
+          <div class="na-eyebrow">Nerd Apply brand kit</div>
+          <h1>The one home for how Nerd Apply looks.</h1>
+          <p>Logos, colours, type, buttons, components and the book viewer, in one place. Every surface takes them from here: <code>@nerd-apply/brand-kit</code>.</p>
+        </section>
+
+        <section class="sec" id="logos">
+          <header><div class="na-eyebrow">Logos</div><h2>Marks</h2><p>Each one on the ground it is made for. The link under each is its path in the package.</p></header>
+          <div id="logo-groups"></div>
+        </section>
+
+        <section class="sec" id="colours">
+          <header><div class="na-eyebrow">Colours</div><h2>Colour tokens</h2><p>The <code>--na-*</code> variables in <code>brand.css</code>. Blue 500 is the one call to action. Click a swatch to copy its hex.</p></header>
+          <div id="colour-groups"></div>
+        </section>
+
+        <section class="sec" id="type">
+          <header><div class="na-eyebrow">Type</div><h2>Typefaces and scale</h2><p>Albert Sans for every piece of interface text. Libre Baskerville for identity only: titles and display headings, sparingly.</p></header>
+          <div class="faces">
+            <div class="face"><div class="na-eyebrow">Sans, <code>--na-font-sans</code></div><div class="big" style="font-family: var(--na-font-sans); font-weight: 600">Aa</div><p style="font-size:18px;color:var(--na-ink)">Albert Sans 400, <b>600</b>, <b style="font-weight:800">800</b>, <i>italic</i></p><p>Interface text, KPI numbers, buttons.</p></div>
+            <div class="face"><div class="na-eyebrow">Serif, <code>--na-font-serif</code></div><div class="big" style="font-family: var(--na-font-serif)">Aa</div><p style="font-size:18px;color:var(--na-ink);font-family:var(--na-font-serif)">Libre Baskerville, <i>italic</i></p><p>Screen titles and display headings.</p></div>
+          </div>
+          <h3 style="margin-top:40px">Text scale</h3>
+          <div class="scale" id="scale"></div>
+          <h3>Type classes</h3>
+          <div class="stage">
+            <div class="na-eyebrow">.na-eyebrow, the only capitals in the interface</div>
+            <div class="na-display">.na-display with one <span class="na-accent">accent</span> word</div>
+            <div class="na-lede">.na-lede: the line under a title, a little larger and softer than body text.</div>
+            <div class="na-muted">.na-muted: supporting text.</div>
+            <div class="na-ruled">.na-ruled, a centred heading with hairlines</div>
+          </div>
+        </section>
+
+        <section class="sec" id="space">
+          <header><div class="na-eyebrow">Layout</div><h2>Space, radius and shadow</h2></header>
+          <h3>Space</h3>
+          <div class="bars" id="space-bars"></div>
+          <h3>Radius</h3>
+          <div class="shapes" id="radii"></div>
+          <h3>Shadow</h3>
+          <div class="shapes" id="shadows"></div>
+        </section>
+
+        <section class="sec" id="buttons">
+          <header><div class="na-eyebrow">Buttons</div><h2>Pills</h2><p>Every button is a pill: <code>.na-pill</code> and its variants. One primary per screen.</p></header>
+          <div class="stage">
+            <div class="row">
+              <button class="na-pill">Primary</button>
+              <button class="na-pill na-pill--secondary">Secondary</button>
+              <button class="na-pill na-pill--dark">Dark</button>
+              <button class="na-pill na-pill--quiet">Quiet</button>
+              <button class="na-pill na-pill--ghost">Ghost</button>
+              <button class="na-pill na-pill--cta">Call to action</button>
+              <button class="na-pill" disabled>Disabled</button>
+            </div>
+            <div class="row">
+              <button class="na-pill na-pill--sm">Small</button>
+              <button class="na-pill na-pill--secondary na-pill--sm">Small secondary</button>
+              <button class="na-pill na-pill--secondary na-pill--icon" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="na-pill na-pill--secondary na-pill--icon" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+              <a class="na-link" href="#buttons">.na-link, a text link</a>
+            </div>
+          </div>
+          <div class="stage dark" style="margin-top:16px">
+            <div class="row"><button class="na-pill na-pill--inverse">Inverse, on colour or photographs</button></div>
+          </div>
+        </section>
+
+        <section class="sec" id="components">
+          <header><div class="na-eyebrow">Components</div><h2>Cards, tags, badges, metrics, the picker</h2></header>
+          <div class="demo-grid">
+            <div class="na-card" style="padding:24px"><div class="na-tag">.na-tag</div><h4 style="margin:12px 0 6px;font-size:18px">.na-card</h4><p class="na-muted" style="margin:0">The marketing card: white, soft shadow, 16px radius.</p></div>
+            <div class="na-card na-card--flat" style="padding:24px"><h4 style="margin:0 0 6px;font-size:18px">.na-card--flat</h4><p class="na-muted" style="margin:0">The same card without the shadow.</p></div>
+            <div class="na-card na-card--lift" style="padding:24px"><h4 style="margin:0 0 6px;font-size:18px">.na-card--lift <span class="na-arrow">→</span></h4><p class="na-muted" style="margin:0">The hero's one lifted card, with <code>.na-arrow</code>.</p></div>
+            <div class="na-card na-card--flat"><div class="na-metric"><span class="na-metric__label">.na-metric__label</span><p class="na-metric__value">1,284</p><span class="na-metric__hint">.na-metric__hint: up 12% on last term</span></div></div>
+          </div>
+          <h3 style="margin-top:40px">Badges</h3>
+          <div class="row"><span class="na-badge">Default</span><span class="na-badge na-badge--brand">Brand</span><span class="na-badge na-badge--success">Accepted</span><span class="na-badge na-badge--warning">Pending</span><span class="na-badge na-badge--error">Denied</span></div>
+          <h3>Picker</h3>
+          <p class="note">A button that opens a listbox drawn as a card. Click it.</p>
+          <div class="na-picker" id="picker">
+            <span class="na-picker__label">Showing</span>
+            <button class="na-picker__button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="na-picker__text"><span class="na-picker__name">John Doe</span><span class="na-picker__note">Finance, Nerd University</span></span>
+              <svg class="na-picker__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="na-picker__menu" role="listbox" hidden>
+              <div class="na-picker__option" role="option" aria-selected="true"><span class="na-picker__text"><span class="na-picker__name">John Doe</span><span class="na-picker__note">Finance, Nerd University</span></span><span class="na-picker__check">✓</span></div>
+              <div class="na-picker__option" role="option" aria-selected="false"><span class="na-picker__text"><span class="na-picker__name">Jane Roe</span><span class="na-picker__note">Biology, Nerd University</span></span><span class="na-picker__check">✓</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="marketing">
+          <header><div class="na-eyebrow">Marketing layer</div><h2>nerdapply.com sections</h2><p>The <code>.na-mk-*</code> classes: the website's section rhythm, type and controls.</p></header>
+          <div class="na-mk-section" style="border:1px solid var(--na-line);border-radius:16px">
+            <div class="na-mk-inner">
+              <div class="na-mk-head na-mk-measure">
+                <div class="na-mk-label">.na-mk-label</div>
+                <div class="na-mk-hero">A hero headline with <span class="na-accent">one phrase</span> in colour</div>
+                <p class="na-mk-sub">.na-mk-sub: the line under a title, held to a readable measure.</p>
+              </div>
+              <div class="na-mk-row">
+                <div class="na-card na-mk-pad"><div class="na-mk-stat">94%</div><div class="na-mk-stat-label">.na-mk-stat</div></div>
+                <div class="na-card na-mk-pad"><div class="na-mk-card-title">.na-mk-card-title</div><p class="na-mk-body">.na-mk-body, the one size with no negative tracking.</p></div>
+                <div class="na-card na-mk-pad"><div class="na-mk-title na-mk-title--serif">Serif title</div><p class="na-mk-body">.na-mk-title--serif</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec" id="books">
+          <header><div class="na-eyebrow">Book viewer</div><h2>Template books</h2><p id="books-lede">The current designs (Bold, Modern and Classic, guides' newest version), each with the same content, for John Doe at Nerd University. Pick one to read it in the kit's book viewer: arrows, the keyboard, or a click on a page turns it.</p></header>
+          <nav class="shelf" id="shelf" aria-label="Template books"></nav>
+          <div id="book"></div>
+        </section>
+
+        <section class="sec" id="nerd-university">
+          <header><div class="na-eyebrow">The default college</div><h2>Nerd University</h2><p id="nu-about">Nerd Apply's fictional sample college: content and pictures that fill anything a real college's kit cannot supply. Its colours are <code>nerd-university/kit.json</code>; its pictures are the ones the template books are drawn with.</p></header>
+          <h3>Colours</h3>
+          <div class="swatches" id="nu-colours"></div>
+          <h3>Sample pictures</h3>
+          <p class="note">Generated for Nerd University with Gemini (gemini-3-pro-image). The template books are drawn with these; no stock photography.</p>
+          <div class="pics" id="nu-pics"></div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+      import { createBookViewer, imageSource, pdfSource } from '../dist/book-viewer/index.js';
+
+      const $ = (id) => document.getElementById(id);
+      const h = (tag, attrs = {}, ...kids) => {
+        const e = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) if (v != null) k === 'class' ? (e.className = v) : k === 'style' ? (e.style.cssText = v) : e.setAttribute(k, v);
+        e.append(...kids.filter((x) => x != null));
+        return e;
+      };
+      const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const toast = (text) => { const t = $('toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1400); };
+
+      /* ---- the book viewer ---- */
+      const host = $('book');
+      let viewer = null;
+      const open = (source, title, extra = {}) => {
+        viewer?.destroy();
+        viewer = createBookViewer(host, { source, title, mode: 'auto', start: 1, firstFolio: 2, keyboard: 'visible', controls: { arrows: true, hint: false }, ...extra, onChange: (s) => (window.bookState = s) });
+        window.book = viewer;
+      };
+      const pdf = new URLSearchParams(location.search).get('pdf');
+      if (pdf) {
+        document.body.classList.add('solo');
+        document.body.append(host);
+        open(pdfSource(pdf, { pdfium: { moduleUrl: './public/vendor/pdfium.mjs', wasmUrl: './public/vendor/pdfium.wasm' } }), 'Book', { start: 0, downloadUrl: pdf });
+      }
+
+      /* ---- logos ---- */
+      const logos = await json('../assets/index.json');
+      for (const g of logos?.groups ?? []) {
+        const tiles = h('div', { class: 'tiles' });
+        for (const f of g.files) {
+          const img = h('img', { src: `../assets/${f.file}`, alt: f.name, loading: 'lazy', class: f.file.includes('favicon') ? 'small' : null });
+          tiles.append(h('div', { class: `tile${f.wide ? ' wide' : ''}` },
+            h('figure', { class: `${f.ground}${f.wide ? ' wide' : ''}` }, img),
+            h('div', {}, h('b', {}, f.name), h('span', {}, f.use), h('a', { href: `../assets/${f.file}`, download: '' }, `assets/${f.file}`))));
+        }
+        $('logo-groups').append(...[h('h3', {}, g.name), g.note ? h('p', { class: 'note' }, g.note) : null, tiles].filter(Boolean));
+      }
+
+      /* ---- tokens ---- */
+      const tokens = await json('../tokens/tokens.json');
+      const leaves = (o, trail = []) => Object.entries(o).filter(([k]) => !k.startsWith('$')).flatMap(([k, v]) =>
+        v && typeof v === 'object' && 'value' in v ? [[[...trail, k], v]] : v && typeof v === 'object' ? leaves(v, [...trail, k]) : []);
+      const all = tokens ? leaves(tokens) : [];
+      const cssName = (t) => `--na-${t[0] === 'color' ? t.slice(1).join('-') : t.join('-')}`;
+      const swatch = (name, varName, hex, about) => {
+        const b = h('button', { class: 'sw', title: `Copy ${hex}` }, h('i', { style: `background:${hex}` }), h('span', {}, h('b', {}, name), h('code', {}, hex.toUpperCase()), varName ? h('code', {}, varName) : null, about ? h('small', {}, about) : null));
+        b.addEventListener('click', () => navigator.clipboard?.writeText(hex).then(() => toast(`Copied ${hex}`)));
+        return b;
+      };
+      const families = new Map();
+      for (const [t, tok] of all.filter(([t]) => t[0] === 'color')) {
+        const fam = t.length > 2 ? t[1] : 'base';
+        if (!families.has(fam)) families.set(fam, []);
+        families.get(fam).push([t, tok]);
+      }
+      const famName = { brand: 'Brand blue', gray: 'Greys', gold: 'Gold', base: 'Base', success: 'Success', warning: 'Warning', error: 'Error' };
+      for (const [fam, list] of families) {
+        const grid = h('div', { class: 'swatches' });
+        for (const [t, tok] of list) grid.append(swatch(t.slice(1).join(' '), cssName(t), tok.value, tok.description));
+        $('colour-groups').append(h('h3', {}, famName[fam] ?? fam), grid);
+      }
+      /* The other colour set still in use (D3): both stay, shown as they are, until the company settles one. */
+      $('colour-groups').append(h('h3', {}, 'Another colour set in use, not reconciled'),
+        h('p', { class: 'note' }, 'One more set is live in other products (the board and internal apps). It shares the blue #2463EB with the kit but names colours differently and disagrees on the greys and inks (ink is #101828 there, #181D27 here). Both it and the kit are kept and shown as they are. Which one wins is an open question for the company (ruling D3).'));
+      for (const [file, label] of [['nerdapply_shared.css', 'nerdapply_shared tokens (board, internal apps)']]) {
+        const css = await fetch(`../tokens/unreconciled/${file}`).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+        const seen = new Set(); const grid = h('div', { class: 'swatches' });
+        for (const m of css.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)) {
+          if (seen.has(m[1])) continue; seen.add(m[1]);
+          grid.append(swatch(m[1].replace(/^--/, ''), m[1], m[2], null));
+        }
+        $('colour-groups').append(h('h3', {}, `${label} (${seen.size})`), h('p', { class: 'note' }, `tokens/unreconciled/${file}`), grid);
+      }
+      for (const [t, tok] of all.filter(([t]) => t[0] === 'text'))
+        $('scale').append(h('div', {}, h('code', {}, `${cssName(t)} ${tok.value}`), h('span', { style: `font-size:${tok.value}` }, 'Every guide is made for one reader.')));
+      for (const [t, tok] of all.filter(([t]) => t[0] === 'space'))
+        $('space-bars').append(h('div', {}, h('code', {}, `${cssName(t)} ${tok.value}`), h('i', { style: `width:${tok.value}` })));
+      for (const [t, tok] of all.filter(([t]) => t[0] === 'radius'))
+        $('radii').append(h('figure', {}, h('i', { style: `border-radius:${tok.value}` }), h('figcaption', {}, h('code', {}, cssName(t)), h('code', {}, tok.value))));
+      for (const [t, tok] of all.filter(([t]) => t[0] === 'shadow'))
+        $('shadows').append(h('figure', { class: 'sh' }, h('i', { style: `box-shadow:${tok.value}` }), h('figcaption', {}, h('code', {}, cssName(t)), tok.description ? h('code', {}, tok.description) : null)));
+
+      /* ---- the picker ---- */
+      const picker = $('picker');
+      const pbtn = picker.querySelector('.na-picker__button');
+      const menu = picker.querySelector('.na-picker__menu');
+      pbtn.addEventListener('click', () => { const o = pbtn.getAttribute('aria-expanded') !== 'true'; pbtn.setAttribute('aria-expanded', String(o)); menu.hidden = !o; });
+      for (const opt of menu.children) opt.addEventListener('click', () => {
+        for (const o of menu.children) o.setAttribute('aria-selected', String(o === opt));
+        picker.querySelector('.na-picker__button .na-picker__name').textContent = opt.querySelector('.na-picker__name').textContent;
+        picker.querySelector('.na-picker__button .na-picker__note').textContent = opt.querySelector('.na-picker__note').textContent;
+        pbtn.click();
+      });
+
+      /* ---- the shelf ---- */
+      const shelfData = await json('./public/books/shelf.json');
+      if (!shelfData) {
+        $('shelf').replaceWith(h('p', { class: 'empty', id: 'shelf' }, 'No books drawn yet. Run ', h('code', {}, 'pnpm shelf'), ', then reload.'));
+        if (!pdf) host.hidden = true;
+      } else {
+        const shelf = $('shelf');
+        const pick = (book, scroll) => {
+          for (const b of shelf.children) b.setAttribute('aria-current', String(b.dataset.id === book.id));
+          const urls = Array.from({ length: book.pages }, (_, n) => `./public/books/${book.id}/${n}.jpg`);
+          open(imageSource(urls, { width: 612, height: 792 }), `${book.name}, Nerd University`, { backCover: book.pages % 2 === 0 });
+          if (scroll) host.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        for (const book of shelfData.books) {
+          const b = h('button', { 'data-id': book.id }, h('img', { src: `./public/books/${book.id}/0.jpg`, alt: '', loading: 'lazy' }), h('b', {}, book.name), h('small', {}, book.about.replace(/^[^:]+:\s*/, '')));
+          b.addEventListener('click', () => pick(book, true));
+          shelf.append(b);
+        }
+        if (!pdf) pick(shelfData.books[0], false);
+      }
+
+      /* ---- Nerd University ---- */
+      const nuKit = await json('../nerd-university/kit.json');
+      for (const [name, hex] of Object.entries(nuKit?.colors ?? {})) $('nu-colours').append(swatch(name, `--og-${name}`, hex, null));
+      /* The designs' own sample pictures (guides' nu-* files, made with Gemini), drawn into the shelf by pnpm shelf. */
+      for (const pic of shelfData?.pictures ?? [])
+        $('nu-pics').append(h('figure', {}, h('img', { src: `./public/books/pictures/${pic.file}`, alt: pic.about, loading: 'lazy', class: pic.file.endsWith('.png') ? 'contain' : '' }), h('figcaption', { title: pic.about }, pic.about)));
+      if (!shelfData) $('nu-pics').replaceWith(h('p', { class: 'empty' }, 'Run ', h('code', {}, 'pnpm shelf'), ' to bring in the sample pictures.'));
+
+      /* ---- the side menu follows the scroll ---- */
+      const links = [...document.querySelectorAll('#nav a')];
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) for (const a of links) a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`);
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      for (const a of links) { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); }
+    </script>
+  </body>
+</html>
