@@ -28,9 +28,9 @@ jobs:
       - name: Require PR author = maintainer
         run: |
           case "${{ github.event.pull_request.user.login }}" in
-            nicoberlingeri03 | ChennyToo) echo "maintainer-authored release PR" ;;
+            nicoberlingeri03 | ChennyToo | jpresent-nerdapply) echo "maintainer-authored release PR" ;;
             *)
-              echo "::error::Release PRs into main must be authored by a maintainer (nicoberlingeri03 or ChennyToo), got '${{ github.event.pull_request.user.login }}'. Ask Nico or Kevin to open the release PR."
+              echo "::error::Release PRs into main must be authored by a maintainer (nicoberlingeri03, ChennyToo or jpresent-nerdapply), got '${{ github.event.pull_request.user.login }}'. Ask Nico, Kevin or Jake to open the release PR."
               exit 1
               ;;
           esac

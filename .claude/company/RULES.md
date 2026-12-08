@@ -10,8 +10,9 @@ says which wins.
 
 - **Push to `dev`; `main` only by a release pull request.** Push straight to `dev`, or to your own
   branch and merge it in. CI runs on every push. `main` is production: it only takes a pull request
-  from `dev`, opened by a maintainer (Nico `nicoberlingeri03`, Kevin `ChennyToo`), with CI green.
-  GitHub enforces it (nerdapply-shared `REPO-RULES.md`, nerdapply-pipeline DECISIONS TM24).
+  from `dev`, opened by a maintainer (Nico `nicoberlingeri03`, Kevin `ChennyToo`, Jake
+  `jpresent-nerdapply`), with CI green. GitHub enforces it (nerdapply-shared `REPO-RULES.md`,
+  nerdapply-pipeline DECISIONS TM24).
 - CI is Depot (`.depot/workflows/`), never GitHub Actions.
 - Conventional commits. Stage files by name, never `git add -A`, because several sessions may share
   a checkout. Commits written with Claude end with its `Co-Authored-By` line.
